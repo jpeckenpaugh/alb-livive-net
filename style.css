@@ -265,3 +265,8 @@ dialog::backdrop{background:#12345477}
 .result .totals{margin:14px auto 0}
 .totals .miss{background:#fff0ec;color:#932d23}
 .totals .pass{background:#eef3f8;color:#435b75}
+.locale-picker{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px;font-size:16px}
+.locale-picker label{font-weight:900}
+.locale-picker select{font:inherit;color:inherit;background:#f7fafc;border:2px solid #dce6ee;border-radius:14px;padding:8px 12px;min-width:0;max-width:68%}
+.audio select:disabled{opacity:.55}
+.audio .music-toggle:disabled{opacity:.5}
