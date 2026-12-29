@@ -112,11 +112,10 @@ async function schedule(keys,correct,id){
 }
 export function answer(code,correct,next){
  const keys=[code,correct?'ok':'bad']
- if(correct)keys.push('city-'+code)
- else if(next!==null)keys.push(turns[next])
+ if(!correct&&next!==null)keys.push(turns[next])
  enqueue(keys,correct)
 }
-export function controls(code){
+export function controls(code,clips=[code,'city-'+code]){
  const bar=document.createElement('div')
  bar.className='audio'
  bar.innerHTML=`<button type="button"></button><button type="button"></button>
@@ -125,7 +124,7 @@ export function controls(code){
  const [master,talk,select,test]=bar.children
  select.value=selected
  const replay=document.querySelector('#replay')
- if(replay)replay.onclick=()=>announce([code,'city-'+code])
+ if(replay)replay.onclick=()=>announce(clips)
  function refresh(){
   master.textContent=sound?'🔊 Sonido':'🔇 Silencio'
   talk.textContent=voice?'Voz activa':'Voz apagada'

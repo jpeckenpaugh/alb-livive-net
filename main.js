@@ -1,3 +1,6 @@
+import {study,factCard,roundFact} from './study.js'
+import {roster,showProfiles,portrait,record} from './profiles.js'
+import {mountMap} from './bonus.js'
 import '@fontsource-variable/nunito'
 import {controls,stopVoice,answer,spinSound,readClue} from './audio.js'
 import atlas from 'world-atlas/countries-110m.json'
@@ -8,7 +11,12 @@ const world=feature(atlas,atlas.objects.countries)
 const sizes=[8,16,24]
 import {questions,labels,clipKey} from './questions.mjs'
 import countries from './countries.json'
-let quick=true
+let quick=!roster().length||localStorage.getItem('quick')==='yes'
+let tournament=false, schedule, active, team
+const pairings={
+ 3:[[0,1],[1,2],[2,0]],
+ 4:[[0,1],[2,3],[1,2],[3,0],[0,2],[1,3]]
+}
 const main=document.querySelector('main'), dialog=document.querySelector('dialog')
 const flag=c=>`<img alt="" src="${new URL(`./assets/banderas/${c}.svg`,import.meta.url).href}">`
 const globe=geoPath(geoOrthographic().scale(69).translate([75,75]).rotate([33,-15]))
@@ -16,8 +24,8 @@ const art=`<div class="art"><svg viewBox="0 0 500 166" aria-hidden="true">
 <path d="M18 104 Q60 19 132 78 C193 137 87 145 136 94 S280 134 371 83 Q451 41 481 91" stroke="#68baba" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
 <g transform="translate(175 8)"><circle cx="75" cy="77" r="74" fill="white"/><circle cx="75" cy="75" r="69" fill="#44bdf5"/><path d="${globe(world)}" fill="#75da83"/><path d="M12 46 A69 69 0 0 0 138 103 Q42 163 12 46" fill="#114685" opacity=".17"/></g></svg>
 ${['jp','br','fr','ca'].map(flag).join('')}</div>`
-const icon=(n)=>`<svg width="27" height="24" viewBox="0 0 30 24" fill="currentColor">${n<2?[...(n?[9,21]:[15])].map(x=>`<circle cx="${x}" cy="${y}" r="3" fill="#f14936"/><circle cx="${x}" cy="6" r="5"/><path d="M${x-7} 22v-3a7 7 0 0 1 14 0v3Z"/>`).join(''):[...Array(n-1)].map((_,i)=>`<rect rx="2" x="${15-(n-1)*4+i*8}" y="${14-i*6}" width="6" height="${8+i*6}"/>`).join('')}</svg>`
-let players=1,level=0,names=['','','',''],scores,turn,round,board,target,clues,remaining,ready,busy
+const icon=n=>`<svg width="27" height="24" viewBox="0 0 30 24" fill="currentColor">${Array.from({length:n-1},(_,i)=>`<rect rx="2" x="${15-(n-1)*4+i*8}" y="${14-i*6}" width="6" height="${8+i*6}"/>`).join('')}</svg>`
+let players=quick?1:roster().length,level=0,scores,turn,round,board,target,clues,remaining,ready,busy
 const pick=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(a){
  const pool=[...a],out=[]
@@ -30,44 +38,108 @@ function group(labels,selected,start){
 function home(){
  stopVoice()
  main.innerHTML=`<header>${art}<h1>Adivina la <span>Bandera</span></h1></header>
- <form><label>Jugadores</label>${group(['1','2','3','4'],players-1,0)}
- <label class="quick"><input type="checkbox" ${quick?'checked':''}> Modo rápido · usar números</label>
- <div class="names" ${quick?'hidden':''}>${names.slice(0,players).map((_,i)=>`<label>Nombre${players>1?' del jugador '+(i+1):''}<input maxlength="18" placeholder="Jugador ${i+1}" autocomplete="off"></label>`).join('')}</div>
+ <form><div class="roster-title">Jugadores<button type="button" class="manage">Mis jugadores →</button></div>
+ ${group(['1','2','3','4'],players-1,0)}
+ <div class="lineup"></div>
+ <label class="quick"><input type="checkbox" ${quick?'checked':''}> Modo rápido · sin historial</label>
+ ${players>=3?`<label class="quick league"><input type="checkbox" ${tournament?'checked':''}> Torneo · ${pairings[players].length} duelos de dos</label>`:''}
  <label>Dificultad</label>${group(['Fácil · 8','Media · 16','Difícil · 24'],level,2)}
- <button class="primary">▶ &nbsp; Jugar</button></form><button class="help">ⓘ &nbsp;Cómo jugar</button>`
+ <button class="primary">▶ &nbsp; Jugar</button></form><nav class="home-links"><button class="manage book">📖 Enciclopedia</button><button class="help">ⓘ Cómo jugar</button></nav>`
  controls()
- main.querySelector('.quick input').onchange=e=>{quick=e.target.checked;home()}
- main.querySelectorAll('.names input').forEach((el,i)=>{el.value=names[i];el.oninput=()=>names[i]=el.value})
+ main.querySelector(".book").onclick=()=>study(main,home,flag,shuffle)
+ const manage=()=>showProfiles(main,home,()=>{
+  players=roster().length
+  quick=false
+  localStorage.setItem('quick','no')
+  home()
+ })
+ main.querySelector('.manage').onclick=manage
+ if(!quick){
+  main.querySelector('.choices').hidden=true
+  for(const person of roster()){
+   const chip=document.createElement('button')
+   chip.type='button'
+   chip.textContent=person.name
+   chip.prepend(portrait(person))
+   chip.onclick=manage
+   main.querySelector('.lineup').append(chip)
+  }
+ }
+ main.querySelector('.quick input').onchange=e=>{
+  if(!e.target.checked&&!roster().length){manage();return}
+  quick=e.target.checked
+  if(!quick)players=roster().length
+  localStorage.setItem('quick',quick?'yes':'no')
+  home()
+ }
+ if(players<3)tournament=false
+ else main.querySelector('.league input').onchange=e=>tournament=e.target.checked
  main.querySelectorAll('.choices').forEach((g,j)=>g.onclick=e=>{
  const b=e.target.closest('button')
  if(b){if(j) level=+b.dataset.i;else players=+b.dataset.i+1;home()}
  })
- main.querySelector('form').onsubmit=e=>{e.preventDefault();scores=Array(players).fill(0);turn=0;round=0;target=null;next()}
+ main.querySelector('form').onsubmit=e=>{e.preventDefault()
+  team=quick?[]:roster()
+  schedule=null
+  if(tournament){
+   const draw=shuffle(Array.from({length:players},(_,i)=>i))
+   schedule=pairings[players].map(pair=>pair.map(i=>draw[i]))
+  }
+  scores=Array(players).fill(0)
+  round=0
+  target=null
+  next()}
  main.querySelector('.help').onclick=()=>{
- dialog.innerHTML='<h2>Cómo jugar</h2><p>Gira la ruleta para revelar una pista sobre la bandera secreta. Elige una bandera. Si fallas, queda descartada y pasa el turno.</p><p>Compartan el dispositivo y las pistas. Cada acierto vale 100 puntos. Jueguen tantas rondas como quieran.</p><p>El modo rápido identifica a los jugadores por número. Las pistas de color se refieren a los colores principales, sin detalles pequeños. Fácil tiene 8 banderas, media 16 y difícil 24.</p><a href="/creditos.txt" target="_blank" rel="noopener">Créditos</a><button class="primary">Entendido</button>'
+ dialog.innerHTML='<h2>Cómo jugar</h2><p>Gira la ruleta para revelar una pista sobre la bandera secreta. Elige una bandera. Si fallas, queda descartada y pasa el turno.</p><p>Compartan el dispositivo y las pistas. La bandera vale 100 puntos. Después, cada jugador puede ganar 50 puntos si encuentra el país en el mapa. Cada uno confirma una sola respuesta. Jueguen tantas rondas como quieran.</p><p>El modo rápido usa números y no guarda estadísticas. En un torneo todos se enfrentan una vez. Gana quien sume más puntos, incluido el mapa. Si hay empate, se comparte el primer puesto. Las pistas de color se refieren a los colores principales, sin detalles pequeños. Fácil tiene 8 banderas, media 16 y difícil 24.</p><a href="/creditos.txt" target="_blank" rel="noopener">Créditos</a><button class="primary">Entendido</button>'
  dialog.querySelector('button').onclick=()=>dialog.close();dialog.showModal()
  }
 }
 home()
-const name=i=>(!quick&&names[i].trim())||'Jugador '+(i+1)
+const name=i=>team[i]?.name||'Jugador '+(i+1)
+const rotate=steps=>active[(active.indexOf(turn)+steps)%active.length]
+function identify(el,i,text){
+ el.textContent=text
+ if(team[i])el.prepend(portrait(team[i]))
+}
+function standings(){
+ stopVoice()
+ main.innerHTML=`<section class="profiles"><div class="reward">🏆 Torneo completado</div>
+ <h1>Clasificación final</h1><div class="ranking"></div>
+ <button class="primary">Volver al inicio</button></section>`
+ const order=scores.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a])
+ for(const i of order){
+  const row=document.createElement('div')
+  const rank=order.findIndex(j=>scores[j]===scores[i])+1
+  identify(row,i,(rank===1?'🏆 ':rank+'. ')+name(i)+' · '+scores[i]+' pts')
+  main.querySelector('.ranking').append(row)
+ }
+ main.querySelector('button').onclick=home
+ window.scrollTo(0,0)
+}
 function next(){
  stopVoice()
  window.scrollTo(0,0)
- turn=round++%players
+ active=schedule?schedule[round]:scores.map((_,i)=>i)
+ turn=schedule?active[0]:round%players
+ round++
  target=pick(countries.filter(c=>c!==target))
  board=shuffle([target,...shuffle(countries.filter(c=>c!==target)).slice(0,sizes[level]-1)])
  remaining=questions.map((_,i)=>i)
  clues=[]
  ready=busy=false
- main.innerHTML=`<section class="game"><div class="turn"><button class="back">← Inicio</button> Ronda ${round}<div id="score"></div><h2></h2>
+ main.innerHTML=`<section class="game"><div class="turn"><button class="back">← Inicio</button> ${schedule?'Duelo '+round+' de '+schedule.length:'Ronda '+round}<div id="score"></div><h2></h2>
  <div class="wheel"><div class="disk">${labels.map((q,i)=>`<b style="transform:rotate(${45*i}deg) translateY(-77px)">${q}</b>`).join('')}</div><button id="spin">Girar</button></div>
  <p role="status"></p><div id="history"></div></div><div class="grid">${board.map(c=>`<button disabled>${flag(c[0])}${c[2]}</button>`).join('')}</div></section>`
  controls()
  const spin=main.querySelector('#spin'),status=main.querySelector('p'),buttons=main.querySelectorAll('.grid button')
  main.querySelector('.back').onclick=home
- main.querySelector('#score').textContent=scores.slice(0,players).map((s,i)=>name(i)+' · '+s+' pts').join('   |   ')
+ for(const i of active){
+  const badge=document.createElement('div')
+  identify(badge,i,(team[i]?(i+1)+'. ':'')+name(i)+' · '+scores[i]+' pts')
+  main.querySelector('#score').append(badge)
+ }
  function update(msg){
- main.querySelector('h2').textContent='Turno de '+name(turn)
+ identify(main.querySelector('h2'),turn,'Turno de '+name(turn))
  spin.disabled=ready||busy
  buttons.forEach(b=>b.disabled=!ready||b.classList.contains('out'))
  status.textContent=msg
@@ -98,25 +170,75 @@ function next(){
  },1250)
  }
  buttons.forEach((b,i)=>b.onclick=()=>{
- answer(board[i][0],board[i]===target,players>1?(turn+1)%players:null)
- if(board[i]===target){scores[turn]+=100;result();return}
+ answer(board[i][0],board[i]===target,players>1?rotate(1):null)
+ if(board[i]===target){scores[turn]+=100;bonus([]);return}
  b.classList.add('out')
- turn=(turn+1)%players
+ turn=rotate(1)
  ready=!remaining.length
  main.querySelector('#history').innerHTML=clues.map(q=>'<small>'+q+'</small>').join('')
  update('👎 No era '+board[i][2]+'. '+(ready?'Elige otra bandera':'Gira de nuevo'))
  main.querySelector('h2').scrollIntoView({block:'nearest'})
  })
 }
-function result(){
+const bonusPoints=50
+function bonus(picks){
+ const player=rotate(picks.length)
+ const [code,,country]=target
+ main.innerHTML=`<section class="handoff">
+ <strong></strong>${flag(code)}<h1>${country}</h1>
+ <div class="reward">Bonus de mapa · +${bonusPoints} puntos</div>
+ <h2></h2><p>${players>1?'Pasa el dispositivo y deja que cada persona elija en privado.':'Encuentra el país en el mapa. Tienes un intento.'}</p>
+ <button class="primary">Abrir mapa →</button></section>`
+ main.querySelector('strong').textContent=picks.length?'Respuesta guardada':name(turn)+' acertó la bandera · +100 puntos'
+ identify(main.querySelector('h2'),player,'Turno de '+name(player))
+ window.scrollTo(0,0)
+ main.querySelector('button').onclick=()=>{
+  main.innerHTML=`<section class="bonus">
+  <div class="reward"></div>
+  <h2>${flag(code)} ¿Dónde está ${country}?</h2>
+  <p>Elige un país o un punto. Amplía el mapa para distinguir los países pequeños.</p>
+  <div class="atlas"><svg role="img" aria-label="Mapa del mundo sin nombres"></svg>
+  <div class="map-tools"><button data-zoom="2" aria-label="Acercar">+</button><button data-zoom="0.5" aria-label="Alejar">−</button><button data-zoom="reset">Ver todo</button></div></div>
+  <div class="actions"><button class="help">Pasar</button><button class="primary" disabled>Confirmar ubicación</button></div>
+  </section>`
+  main.querySelector('.reward').textContent=name(player)+' · '+(picks.length+1)+' de '+active.length+' · +'+bonusPoints+' pts'
+  const confirm=main.querySelector('.primary')
+  let selected=null
+  mountMap(main.querySelector('svg'),place=>{
+   selected=place
+   confirm.disabled=false
+  })
+  function finish(place){
+   picks.push({player,place})
+   if(picks.length<active.length){bonus(picks);return}
+   for(const pick of picks){
+    const correct=pick.place===code
+    if(correct)scores[pick.player]+=bonusPoints
+    record(team[pick.player],pick.player===turn,correct)
+   }
+   result(picks)
+  }
+  confirm.onclick=()=>finish(selected)
+  main.querySelector('.help').onclick=()=>finish(null)
+ }
+}
+function result(picks){
  const [code,id,country,region,capital,language]=target
+ const fact=roundFact(target)
  const land=world.features.find(f=>+f.id===id)
  const projection=geoNaturalEarth1().fitSize([500,260],world),path=geoPath(projection)
  const [x,y]=projection([...target[7]].reverse())
  main.innerHTML=`<section class="result"><div class="country"><h2></h2>${flag(code)}<h1>${country}</h1>${region}</div>
- <svg viewBox="0 0 500 260"><path fill="#9bcac9" stroke="white" stroke-width=".6" d="${path(world)}"/><path fill="#f14936" d="${land?path(land):''}"/><circle cx="${x}" cy="${y}" r="3" fill="#f14936"/><circle cx="${x}" cy="${y}" r="13" stroke="#f14936" fill="none" stroke-width="2"/></svg>
- <div class="facts">${['ps','nr','ch'].includes(code)?'Sede de gobierno':'Capital'} · ${capital}<br>Un idioma · ${language}<br><button id="replay">▶ Escuchar de nuevo</button><button class="primary">Siguiente ronda →</button><button class="help">Volver al inicio</button></div></section>`
- controls(code)
+ <div class="discovery"><svg viewBox="0 0 500 260"><path fill="#9bcac9" stroke="white" stroke-width=".6" d="${path(world)}"/><path fill="#f14936" d="${land?path(land):''}"/><circle cx="${x}" cy="${y}" r="3" fill="#f14936"/><circle cx="${x}" cy="${y}" r="13" stroke="#f14936" fill="none" stroke-width="2"/></svg>${factCard(target,fact.topic)}</div>
+ <div class="facts"><div class="totals"></div>${['ps','nr','ch'].includes(code)?'Sede de gobierno':'Capital'} · ${capital}<br>Un idioma · ${language}<br><button id="replay">▶ Escuchar · ${fact.title}</button><button class="primary">Siguiente ronda →</button><button class="help">Volver al inicio</button></div></section>`
+ for(const {player,place} of picks){
+  const row=document.createElement('div')
+  const guess=countries.find(c=>c[0]===place)?.[2]||'Pasó'
+  row.textContent=name(player)+' · '+guess+' · +'+(place===code?bonusPoints:0)+' del mapa · '+scores[player]+' pts en total'
+  main.querySelector('.totals').append(row)
+ }
+ controls(code,fact.clips)
+ readClue(fact.clips)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  for(let i=0;i<42;i++){
  const bit=document.createElement('i')
@@ -129,7 +251,10 @@ function result(){
  }
  }
  main.querySelector('h2').textContent='👍 ¡Bien, '+name(turn)+'! +100 puntos'
- main.querySelector('.primary').onclick=next
+ const advance=main.querySelector('.primary')
+ const last=schedule&&round===schedule.length
+ if(schedule)advance.textContent=last?'Ver clasificación →':'Siguiente duelo →'
+ advance.onclick=last?standings:next
  main.querySelector('.help').onclick=home
  window.scrollTo(0,0)
 }

@@ -18,3 +18,16 @@ España — SHARVARD, Universidad de Edimburgo, CC BY 3.0
 https://datashare.ed.ac.uk/handle/10283/574
 https://creativecommons.org/licenses/by/3.0/
 https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium
+
+Avatares generados con Pixel Art de DiceBear (CC0 1.0).
+https://www.dicebear.com/styles/pixel-art/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Enciclopedia y fichas de datos (facts.json)
+Sitios y fechas de inscripción — UNESCO World Heritage List, WHC001
+https://data.unesco.org/explore/dataset/whc001/
+Población de 2023 — Banco Mundial, indicador SP.POP.TOTL (CC BY 4.0)
+https://data.worldbank.org/indicator/SP.POP.TOTL
+https://creativecommons.org/licenses/by/4.0/
+Superficies, fronteras, monedas y dominios adaptados de World Countries (ODbL 1.0).
+https://github.com/mledoze/countries

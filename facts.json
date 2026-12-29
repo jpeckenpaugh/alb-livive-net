@@ -1,0 +1,2058 @@
+{
+ "ad": {
+  "area": 468,
+  "population": 80856,
+  "tld": ".ad",
+  "near": "fr",
+  "site": [
+   "Valle del Madriu-Perafita-Claror",
+   "2004",
+   "1160"
+  ]
+ },
+ "ae": {
+  "area": 83600,
+  "population": 10483751,
+  "tld": ".ae",
+  "near": "om",
+  "site": [
+   "Wadi Wurayah",
+   "2026",
+   "1724"
+  ]
+ },
+ "af": {
+  "area": 652230,
+  "population": 41454761,
+  "tld": ".af",
+  "near": "ir",
+  "site": [
+   "Minarete y vestigios arqueológicos de Jam",
+   "2002",
+   "211"
+  ]
+ },
+ "ag": {
+  "area": 442,
+  "population": 93316,
+  "tld": ".ag",
+  "near": null,
+  "site": [
+   "Astillero de Antigua y sitios arqueológicos conexos",
+   "2016",
+   "1499"
+  ]
+ },
+ "al": {
+  "area": 28748,
+  "population": 2411658,
+  "tld": ".al",
+  "near": "me",
+  "site": [
+   "Butrinto",
+   "1992",
+   "570"
+  ]
+ },
+ "am": {
+  "area": 29743,
+  "population": 2964300,
+  "tld": ".am",
+  "near": "az",
+  "site": [
+   "Monasterios de Haghpat y Sanahin",
+   "1996",
+   "777"
+  ]
+ },
+ "ao": {
+  "area": 1246700,
+  "population": 36749906,
+  "tld": ".ao",
+  "near": "cg",
+  "site": [
+   "Vestigios de Mbanza Kongo, capital del antiguo Reino del Kongo",
+   "2017",
+   "1511"
+  ]
+ },
+ "ar": {
+  "area": 2780400,
+  "population": 45538401,
+  "tld": ".ar",
+  "near": "bo",
+  "site": [
+   "Parque nacional del Iguazú",
+   "1984",
+   "303"
+  ]
+ },
+ "at": {
+  "area": 83871,
+  "population": 9131761,
+  "tld": ".at",
+  "near": "cz",
+  "site": [
+   "Centro histórico de Viena",
+   "2001",
+   "1033"
+  ]
+ },
+ "au": {
+  "area": 7692024,
+  "population": 26659922,
+  "tld": ".au",
+  "near": null,
+  "site": [
+   "La Gran Barrera",
+   "1981",
+   "154"
+  ]
+ },
+ "az": {
+  "area": 86600,
+  "population": 10153958,
+  "tld": ".az",
+  "near": "am",
+  "site": [
+   "Paisaje cultural de arte rupestre de Gobustán",
+   "2007",
+   "1076"
+  ]
+ },
+ "ba": {
+  "area": 51209,
+  "population": 3185073,
+  "tld": ".ba",
+  "near": "hr",
+  "site": [
+   "Cueva de Vjetrenica, Ravno",
+   "2024",
+   "1673"
+  ]
+ },
+ "bb": {
+  "area": 430,
+  "population": 282336,
+  "tld": ".bb",
+  "near": null,
+  "site": [
+   "El Centro histórico de Bridgetown y su guarnición militar",
+   "2011",
+   "1376"
+  ]
+ },
+ "bd": {
+  "area": 147570,
+  "population": 171466990,
+  "tld": ".bd",
+  "near": "mm",
+  "site": [
+   "Los Sundarbans",
+   "1997",
+   "798"
+  ]
+ },
+ "be": {
+  "area": 30528,
+  "population": 11779946,
+  "tld": ".be",
+  "near": "fr",
+  "site": [
+   "Palacio Stoclet",
+   "2009",
+   "1298"
+  ]
+ },
+ "bf": {
+  "area": 272967,
+  "population": 23025776,
+  "tld": ".bf",
+  "near": "bj",
+  "site": [
+   "Ruinas de Loropeni",
+   "2009",
+   "1225"
+  ]
+ },
+ "bg": {
+  "area": 110879,
+  "population": 6446596,
+  "tld": ".bg",
+  "near": "gr",
+  "site": [
+   "Iglesia de Boyana",
+   "1979",
+   "42"
+  ]
+ },
+ "bh": {
+  "area": 765,
+  "population": 1577059,
+  "tld": ".bh",
+  "near": null,
+  "site": [
+   "Tumbas de la cultura dilmun",
+   "2019",
+   "1542"
+  ]
+ },
+ "bi": {
+  "area": 27834,
+  "population": 13689450,
+  "tld": ".bi",
+  "near": "cd",
+  "money": "franco burundés"
+ },
+ "bj": {
+  "area": 112622,
+  "population": 14111034,
+  "tld": ".bj",
+  "near": "bf",
+  "site": [
+   "Palacios reales de Abomey",
+   "1985",
+   "323"
+  ]
+ },
+ "bn": {
+  "area": 5765,
+  "population": 458949,
+  "tld": ".bn",
+  "near": "my",
+  "money": "dólar bruneano"
+ },
+ "bo": {
+  "area": 1098581,
+  "population": 12244159,
+  "tld": ".bo",
+  "near": "ar",
+  "site": [
+   "Ciudad de Potosí",
+   "1987",
+   "420"
+  ]
+ },
+ "br": {
+  "area": 8515767,
+  "population": 211140729,
+  "tld": ".br",
+  "near": "ar",
+  "site": [
+   "Río de Janeiro, paisajes cariocas entre la montaña y el mar",
+   "2012",
+   "1100"
+  ]
+ },
+ "bs": {
+  "area": 13943,
+  "population": 399440,
+  "tld": ".bs",
+  "near": null,
+  "money": "dólar bahameño"
+ },
+ "bt": {
+  "area": 38394,
+  "population": 786385,
+  "tld": ".bt",
+  "near": "cn",
+  "money": "gultrum butanés"
+ },
+ "bw": {
+  "area": 582000,
+  "population": 2480244,
+  "tld": ".bw",
+  "near": "na",
+  "site": [
+   "Tsodilo",
+   "2001",
+   "1021"
+  ]
+ },
+ "by": {
+  "area": 207600,
+  "population": 9178298,
+  "tld": ".by",
+  "near": "lv",
+  "site": [
+   "Conjunto del Castillo de Mir",
+   "2000",
+   "625"
+  ]
+ },
+ "bz": {
+  "area": 22966,
+  "population": 411106,
+  "tld": ".bz",
+  "near": "gt",
+  "site": [
+   "Red de reservas del arrecife de barrera de Belice",
+   "1996",
+   "764"
+  ]
+ },
+ "ca": {
+  "area": 9984670,
+  "population": 40049088,
+  "tld": ".ca",
+  "near": "us",
+  "site": [
+   "Parques de las Montañas Rocosas Canadienses",
+   "1984",
+   "304"
+  ]
+ },
+ "cd": {
+  "area": 2344858,
+  "population": 105789731,
+  "tld": ".cd",
+  "near": "ao",
+  "site": [
+   "Parque nacional Salonga",
+   "1984",
+   "280"
+  ]
+ },
+ "cf": {
+  "area": 622984,
+  "population": 5152421,
+  "tld": ".cf",
+  "near": "cm",
+  "site": [
+   "Parque nacional del Manovo-Gounda St.Floris",
+   "1988",
+   "475"
+  ]
+ },
+ "cg": {
+  "area": 342000,
+  "population": 6182885,
+  "tld": ".cg",
+  "near": "ao",
+  "site": [
+   "Macizo forestal de Odzala-Kokua",
+   "2023",
+   "692"
+  ]
+ },
+ "ch": {
+  "area": 41284,
+  "population": 8888822,
+  "tld": ".ch",
+  "near": "at",
+  "site": [
+   "Abadía de Saint Gall",
+   "1983",
+   "268"
+  ]
+ },
+ "ci": {
+  "area": 322463,
+  "population": 31165654,
+  "tld": ".ci",
+  "near": "bf",
+  "site": [
+   "Grand-Bassam",
+   "2012",
+   "1322"
+  ]
+ },
+ "cl": {
+  "area": 756102,
+  "population": 19658835,
+  "tld": ".cl",
+  "near": "ar",
+  "site": [
+   "Parque Nacional Rapa Nui",
+   "1995",
+   "715"
+  ]
+ },
+ "cm": {
+  "area": 475442,
+  "population": 28372687,
+  "tld": ".cm",
+  "near": "cf",
+  "site": [
+   "Reserva de fauna de Dja",
+   "1987",
+   "407"
+  ]
+ },
+ "cn": {
+  "area": 9706961,
+  "population": 1410710000,
+  "tld": ".cn",
+  "near": "af",
+  "site": [
+   "La Gran Muralla",
+   "1987",
+   "438"
+  ]
+ },
+ "co": {
+  "area": 1141748,
+  "population": 52321152,
+  "tld": ".co",
+  "near": "br",
+  "site": [
+   "Parque Nacional de los Katios",
+   "1994",
+   "711"
+  ]
+ },
+ "cr": {
+  "area": 51100,
+  "population": 5105525,
+  "tld": ".cr",
+  "near": "ni",
+  "site": [
+   "Parque Nacional Isla del Coco",
+   "1997",
+   "820"
+  ]
+ },
+ "cu": {
+  "area": 109884,
+  "population": 11019931,
+  "tld": ".cu",
+  "near": null,
+  "site": [
+   "Valle de Viñales",
+   "1999",
+   "840"
+  ]
+ },
+ "cv": {
+  "area": 4033,
+  "population": 522331,
+  "tld": ".cv",
+  "near": null,
+  "site": [
+   "Cidade Velha, Centro histórico de Ribeira Grande",
+   "2009",
+   "1310"
+  ]
+ },
+ "cy": {
+  "area": 9251,
+  "population": 1344976,
+  "tld": ".cy",
+  "near": null,
+  "site": [
+   "Pafos",
+   "1980",
+   "79"
+  ]
+ },
+ "cz": {
+  "area": 78865,
+  "population": 10864042,
+  "tld": ".cz",
+  "near": "at",
+  "site": [
+   "Palacio de Litomyšl",
+   "1999",
+   "901"
+  ]
+ },
+ "de": {
+  "area": 357114,
+  "population": 83287273,
+  "tld": ".de",
+  "near": "at",
+  "site": [
+   "Weimar clásica",
+   "1998",
+   "846"
+  ]
+ },
+ "dj": {
+  "area": 23200,
+  "population": 1152944,
+  "tld": ".dj",
+  "near": "er",
+  "money": "franco yibutiano"
+ },
+ "dk": {
+  "area": 43094,
+  "population": 5946952,
+  "tld": ".dk",
+  "near": "de",
+  "site": [
+   "Møns Klint",
+   "2025",
+   "1728"
+  ]
+ },
+ "dm": {
+  "area": 751,
+  "population": 66510,
+  "tld": ".dm",
+  "near": null,
+  "site": [
+   "Parque nacional de Morne Trois Pitons",
+   "1997",
+   "814"
+  ]
+ },
+ "do": {
+  "area": 48671,
+  "population": 11331265,
+  "tld": ".do",
+  "near": "ht",
+  "site": [
+   "Ciudad colonial de Santo Domingo",
+   "1990",
+   "526"
+  ]
+ },
+ "dz": {
+  "area": 2381741,
+  "population": 46164219,
+  "tld": ".dz",
+  "near": "tn",
+  "site": [
+   "Yemila",
+   "1982",
+   "191"
+  ]
+ },
+ "ec": {
+  "area": 276841,
+  "population": 17980083,
+  "tld": ".ec",
+  "near": "co",
+  "site": [
+   "Islas Galápagos",
+   "1978",
+   "1"
+  ]
+ },
+ "ee": {
+  "area": 45227,
+  "population": 1370286,
+  "tld": ".ee",
+  "near": "lv",
+  "site": [
+   "Centro histórico (ciudad vieja) de Tallin",
+   "1997",
+   "822"
+  ]
+ },
+ "eg": {
+  "area": 1002450,
+  "population": 114535772,
+  "tld": ".eg",
+  "near": "il",
+  "site": [
+   "Menfis y su necrópolis – Zonas de las pirámides desde Guizeh hasta Dahshur",
+   "1979",
+   "86"
+  ]
+ },
+ "er": {
+  "area": 117600,
+  "population": 3470390,
+  "tld": ".er",
+  "near": "dj",
+  "site": [
+   "Asmara:una ciudad africana modernista",
+   "2017",
+   "1550"
+  ]
+ },
+ "es": {
+  "area": 505992,
+  "population": 48352528,
+  "tld": ".es",
+  "near": "ad",
+  "site": [
+   "Alhambra, Generalife y Albaicín de Granada",
+   "1984",
+   "314"
+  ]
+ },
+ "et": {
+  "area": 1104300,
+  "population": 128691692,
+  "tld": ".et",
+  "near": "dj",
+  "site": [
+   "Axum",
+   "1980",
+   "15"
+  ]
+ },
+ "fi": {
+  "area": 338424,
+  "population": 5583911,
+  "tld": ".fi",
+  "near": "no",
+  "site": [
+   "Antigua Rauma",
+   "1991",
+   "582"
+  ]
+ },
+ "fj": {
+  "area": 18272,
+  "population": 924145,
+  "tld": ".fj",
+  "near": null,
+  "site": [
+   "Ciudad histórica portuaria de Levuka",
+   "2013",
+   "1399"
+  ]
+ },
+ "fm": {
+  "area": 702,
+  "population": 112630,
+  "tld": ".fm",
+  "near": null,
+  "site": [
+   "Nan Madol, centro ceremonial de Micronesia oriental",
+   "2016",
+   "1503"
+  ]
+ },
+ "fr": {
+  "area": 551695,
+  "population": 68552653,
+  "tld": ".fr",
+  "near": "ad",
+  "site": [
+   "París (orillas del Sena)",
+   "1991",
+   "600"
+  ]
+ },
+ "ga": {
+  "area": 267668,
+  "population": 2484789,
+  "tld": ".ga",
+  "near": "cm",
+  "site": [
+   "Parque Nacional de Ivindo",
+   "2021",
+   "1653"
+  ]
+ },
+ "gb": {
+  "area": 242900,
+  "population": 68526000,
+  "tld": ".uk",
+  "near": "ie",
+  "site": [
+   "Stonehenge, Avebury y sitios anejos",
+   "1986",
+   "373"
+  ]
+ },
+ "gd": {
+  "area": 344,
+  "population": 117081,
+  "tld": ".gd",
+  "near": null,
+  "money": "dólar del Caribe Oriental"
+ },
+ "ge": {
+  "area": 69700,
+  "population": 3868779,
+  "tld": ".ge",
+  "near": "am",
+  "site": [
+   "Alto Svaneti",
+   "1996",
+   "709"
+  ]
+ },
+ "gh": {
+  "area": 238533,
+  "population": 33787914,
+  "tld": ".gh",
+  "near": "bf",
+  "site": [
+   "Edificios ashanti tradicionales",
+   "1980",
+   "35"
+  ]
+ },
+ "gm": {
+  "area": 10689,
+  "population": 2697845,
+  "tld": ".gm",
+  "near": "sn",
+  "site": [
+   "Isla James y sitios anejos",
+   "2003",
+   "761"
+  ]
+ },
+ "gn": {
+  "area": 245857,
+  "population": 14405468,
+  "tld": ".gn",
+  "near": "ci",
+  "site": [
+   "Reserva natural integral del Monte Nimba",
+   "1981",
+   "155"
+  ]
+ },
+ "gq": {
+  "area": 28051,
+  "population": 1847549,
+  "tld": ".gq",
+  "near": "cm",
+  "money": "franco CFA de África Central"
+ },
+ "gr": {
+  "area": 131990,
+  "population": 10388816,
+  "tld": ".gr",
+  "near": "al",
+  "site": [
+   "Acrópolis de Atenas",
+   "1987",
+   "404"
+  ]
+ },
+ "gt": {
+  "area": 108889,
+  "population": 18124838,
+  "tld": ".gt",
+  "near": "bz",
+  "site": [
+   "Ciudad de Antigua",
+   "1979",
+   "65"
+  ]
+ },
+ "gw": {
+  "area": 36125,
+  "population": 2153339,
+  "tld": ".gw",
+  "near": "gn",
+  "site": [
+   "Ecosistemas costeros y marinos del archipiélago de Bijagós – Omatí Minhô",
+   "2025",
+   "1431"
+  ]
+ },
+ "gy": {
+  "area": 214969,
+  "population": 826353,
+  "tld": ".gy",
+  "near": "br",
+  "money": "dólar guyanés"
+ },
+ "hn": {
+  "area": 112492,
+  "population": 10644851,
+  "tld": ".hn",
+  "near": "gt",
+  "site": [
+   "Sitio maya de Copán",
+   "1980",
+   "129"
+  ]
+ },
+ "hr": {
+  "area": 56594,
+  "population": 3859686,
+  "tld": ".hr",
+  "near": "ba",
+  "site": [
+   "La llanura de Stari Grad",
+   "2008",
+   "1240"
+  ]
+ },
+ "ht": {
+  "area": 27750,
+  "population": 11637398,
+  "tld": ".ht",
+  "near": "do",
+  "site": [
+   "Parque Histórico Nacional – Ciudadela, Sans Souci y Ramiers",
+   "1982",
+   "180"
+  ]
+ },
+ "hu": {
+  "area": 93028,
+  "population": 9592186,
+  "tld": ".hu",
+  "near": "at",
+  "site": [
+   "Parque Nacional del Hortobágy - La puszta",
+   "1999",
+   "474"
+  ]
+ },
+ "id": {
+  "area": 1904569,
+  "population": 281190067,
+  "tld": ".id",
+  "near": "tl",
+  "site": [
+   "Conjunto de Borobudur",
+   "1991",
+   "592"
+  ]
+ },
+ "ie": {
+  "area": 70273,
+  "population": 5311538,
+  "tld": ".ie",
+  "near": "gb",
+  "site": [
+   "Skellig Michael",
+   "1996",
+   "757"
+  ]
+ },
+ "il": {
+  "area": 20770,
+  "population": 9849000,
+  "tld": ".il",
+  "near": "eg",
+  "site": [
+   "Masada",
+   "2001",
+   "1040"
+  ]
+ },
+ "in": {
+  "area": 3287590,
+  "population": 1438069596,
+  "tld": ".in",
+  "near": "bd",
+  "site": [
+   "Taj Mahal",
+   "1983",
+   "252"
+  ]
+ },
+ "iq": {
+  "area": 438317,
+  "population": 45074049,
+  "tld": ".iq",
+  "near": "ir",
+  "site": [
+   "Hatra",
+   "1985",
+   "277"
+  ]
+ },
+ "ir": {
+  "area": 1648195,
+  "population": 90608707,
+  "tld": ".ir",
+  "near": "af",
+  "site": [
+   "Susa",
+   "2015",
+   "1455"
+  ]
+ },
+ "is": {
+  "area": 103000,
+  "population": 385663,
+  "tld": ".is",
+  "near": null,
+  "site": [
+   "Surtsey",
+   "2008",
+   "1267"
+  ]
+ },
+ "it": {
+  "area": 301336,
+  "population": 58984216,
+  "tld": ".it",
+  "near": "at",
+  "site": [
+   "Centro Histórico de Roma, los bienes de la Santa Sede beneficiarios del derecho de extraterritorialidad situados en la ciudad y San Pablo Extramuros",
+   "1980",
+   "91"
+  ]
+ },
+ "jm": {
+  "area": 10991,
+  "population": 2839786,
+  "tld": ".jm",
+  "near": null,
+  "site": [
+   "Montes Azules y de John Crow",
+   "2015",
+   "1356"
+  ]
+ },
+ "jo": {
+  "area": 89342,
+  "population": 11439213,
+  "tld": ".jo",
+  "near": "iq",
+  "site": [
+   "Petra",
+   "1985",
+   "326"
+  ]
+ },
+ "jp": {
+  "area": 377930,
+  "population": 124516650,
+  "tld": ".jp",
+  "near": null,
+  "site": [
+   "Fujisan, lugar sagrado y fuente de inspiración artística",
+   "2013",
+   "1418"
+  ]
+ },
+ "ke": {
+  "area": 580367,
+  "population": 55339003,
+  "tld": ".ke",
+  "near": "et",
+  "site": [
+   "Ciudad vieja de Lamu",
+   "2001",
+   "1055"
+  ]
+ },
+ "kg": {
+  "area": 199951,
+  "population": 7099750,
+  "tld": ".kg",
+  "near": "cn",
+  "site": [
+   "Montaña Sagrada de Sulaimain-Too",
+   "2009",
+   "1230"
+  ]
+ },
+ "kh": {
+  "area": 181035,
+  "population": 17423880,
+  "tld": ".kh",
+  "near": "la",
+  "site": [
+   "Angkor",
+   "1992",
+   "668"
+  ]
+ },
+ "ki": {
+  "area": 811,
+  "population": 132530,
+  "tld": ".ki",
+  "near": null,
+  "site": [
+   "Zona protegida de las Islas Fénix",
+   "2010",
+   "1325"
+  ]
+ },
+ "km": {
+  "area": 1862,
+  "population": 850387,
+  "tld": ".km",
+  "near": null,
+  "site": [
+   "Las medinas de los sultanatos históricos de las Comoras",
+   "2026",
+   "1768"
+  ]
+ },
+ "kn": {
+  "area": 261,
+  "population": 46758,
+  "tld": ".kn",
+  "near": null,
+  "site": [
+   "Parque Nacional de la Fortaleza de Brimstone Hill",
+   "1999",
+   "910"
+  ]
+ },
+ "kp": {
+  "area": 120538,
+  "population": 26418204,
+  "tld": ".kp",
+  "near": "cn",
+  "site": [
+   "Conjunto de tumbas de Koguryo",
+   "2004",
+   "1091"
+  ]
+ },
+ "kr": {
+  "area": 100210,
+  "population": 51712619,
+  "tld": ".kr",
+  "near": "kp",
+  "site": [
+   "Namhansanseong",
+   "2014",
+   "1439"
+  ]
+ },
+ "kw": {
+  "area": 17818,
+  "population": 4853420,
+  "tld": ".kw",
+  "near": "iq",
+  "money": "dinar kuwaití"
+ },
+ "kz": {
+  "area": 2724900,
+  "population": 20330104,
+  "tld": ".kz",
+  "near": "cn",
+  "site": [
+   "Mausoleo de Khoja Ahmad Yasawi",
+   "2003",
+   "1103"
+  ]
+ },
+ "la": {
+  "area": 236800,
+  "population": 7664993,
+  "tld": ".la",
+  "near": "mm",
+  "site": [
+   "Ciudad de Luang Prabang",
+   "1995",
+   "479"
+  ]
+ },
+ "lb": {
+  "area": 10452,
+  "population": 5773493,
+  "tld": ".lb",
+  "near": "il",
+  "site": [
+   "Tiro",
+   "1984",
+   "299"
+  ]
+ },
+ "lc": {
+  "area": 616,
+  "population": 179285,
+  "tld": ".lc",
+  "near": null,
+  "site": [
+   "Zona de gestión de los Pitones",
+   "2004",
+   "1161"
+  ]
+ },
+ "li": {
+  "area": 160,
+  "population": 39846,
+  "tld": ".li",
+  "near": "at",
+  "money": "franco suizo"
+ },
+ "lk": {
+  "area": 65610,
+  "population": 22037000,
+  "tld": ".lk",
+  "near": null,
+  "site": [
+   "Ciudad sagrada de Kandy",
+   "1988",
+   "450"
+  ]
+ },
+ "lr": {
+  "area": 111369,
+  "population": 5493031,
+  "tld": ".lr",
+  "near": "gn",
+  "money": "dólar liberiano"
+ },
+ "ls": {
+  "area": 30355,
+  "population": 2311472,
+  "tld": ".ls",
+  "near": "za",
+  "site": [
+   "Parque Maloti-Drakensberg",
+   "2000",
+   "985"
+  ]
+ },
+ "lt": {
+  "area": 65300,
+  "population": 2871585,
+  "tld": ".lt",
+  "near": "by",
+  "site": [
+   "Centro histórico de Vilna",
+   "1994",
+   "541"
+  ]
+ },
+ "lu": {
+  "area": 2586,
+  "population": 666430,
+  "tld": ".lu",
+  "near": "be",
+  "site": [
+   "Ciudad de Luxemburgo: barrios antiguos y fortificaciones",
+   "1994",
+   "699"
+  ]
+ },
+ "lv": {
+  "area": 64559,
+  "population": 1886907,
+  "tld": ".lv",
+  "near": "by",
+  "site": [
+   "Ciudad Vieja de Kuldīga",
+   "2023",
+   "1658"
+  ]
+ },
+ "ly": {
+  "area": 1759540,
+  "population": 7305659,
+  "tld": ".ly",
+  "near": "dz",
+  "site": [
+   "Ciudad vieja de Ghadames",
+   "1986",
+   "362"
+  ]
+ },
+ "ma": {
+  "area": 446550,
+  "population": 37712505,
+  "tld": ".ma",
+  "near": "dz",
+  "site": [
+   "Medina de Fez",
+   "1981",
+   "170"
+  ]
+ },
+ "mc": {
+  "area": 2.02,
+  "population": 38956,
+  "tld": ".mc",
+  "near": "fr",
+  "money": "euro"
+ },
+ "md": {
+  "area": 33846,
+  "population": 2429352,
+  "tld": ".md",
+  "near": "ro",
+  "site": [
+   "Arco geodésico de Struve",
+   "2005",
+   "1187"
+  ]
+ },
+ "me": {
+  "area": 13812,
+  "population": 623529,
+  "tld": ".me",
+  "near": "al",
+  "site": [
+   "Parque Nacional de Durmitor",
+   "1980",
+   "100"
+  ]
+ },
+ "mg": {
+  "area": 587041,
+  "population": 31195932,
+  "tld": ".mg",
+  "near": null,
+  "site": [
+   "Colina real de Ambohimanga",
+   "2001",
+   "950"
+  ]
+ },
+ "mh": {
+  "area": 181,
+  "population": 38827,
+  "tld": ".mh",
+  "near": null,
+  "site": [
+   "Atolón de Bikini",
+   "2010",
+   "1339"
+  ]
+ },
+ "mk": {
+  "area": 25713,
+  "population": 1827816,
+  "tld": ".mk",
+  "near": "al",
+  "site": [
+   "Patrimonio natural y cultural de la región de Ohrid",
+   "1979",
+   "99"
+  ]
+ },
+ "ml": {
+  "area": 1240192,
+  "population": 23769127,
+  "tld": ".ml",
+  "near": "dz",
+  "site": [
+   "Tombuctú",
+   "1988",
+   "119"
+  ]
+ },
+ "mm": {
+  "area": 676578,
+  "population": 54133798,
+  "tld": ".mm",
+  "near": "bd",
+  "site": [
+   "Bagan",
+   "2019",
+   "1588"
+  ]
+ },
+ "mn": {
+  "area": 1564110,
+  "population": 3490859,
+  "tld": ".mn",
+  "near": "cn",
+  "site": [
+   "Paisaje cultural del valle del Orkhon",
+   "2004",
+   "1081"
+  ]
+ },
+ "mr": {
+  "area": 1030700,
+  "population": 5022441,
+  "tld": ".mr",
+  "near": "dz",
+  "site": [
+   "Parque Nacional del Banco de Arguin",
+   "1989",
+   "506"
+  ]
+ },
+ "mt": {
+  "area": 316,
+  "population": 552747,
+  "tld": ".mt",
+  "near": null,
+  "site": [
+   "Ciudad de La Valette",
+   "1980",
+   "131"
+  ]
+ },
+ "mu": {
+  "area": 2040,
+  "population": 1248647,
+  "tld": ".mu",
+  "near": null,
+  "site": [
+   "Aapravasi Ghat",
+   "2006",
+   "1227"
+  ]
+ },
+ "mv": {
+  "area": 300,
+  "population": 525994,
+  "tld": ".mv",
+  "near": null,
+  "money": "rufiya maldiva"
+ },
+ "mw": {
+  "area": 118484,
+  "population": 21104482,
+  "tld": ".mw",
+  "near": "mz",
+  "site": [
+   "Arte rupestre de Chongoni",
+   "2006",
+   "476"
+  ]
+ },
+ "mx": {
+  "area": 1964375,
+  "population": 129739759,
+  "tld": ".mx",
+  "near": "bz",
+  "site": [
+   "Ciudad prehispánica de Chichén-Itzá",
+   "1988",
+   "483"
+  ]
+ },
+ "my": {
+  "area": 330803,
+  "population": 35126298,
+  "tld": ".my",
+  "near": "bn",
+  "site": [
+   "Parque de Kinabalu",
+   "2000",
+   "1012"
+  ]
+ },
+ "mz": {
+  "area": 801590,
+  "population": 33635160,
+  "tld": ".mz",
+  "near": "mw",
+  "site": [
+   "Isla de Mozambique",
+   "1991",
+   "599"
+  ]
+ },
+ "na": {
+  "area": 825615,
+  "population": 2963095,
+  "tld": ".na",
+  "near": "ao",
+  "site": [
+   "Arenal de Namib",
+   "2013",
+   "1430"
+  ]
+ },
+ "ne": {
+  "area": 1267000,
+  "population": 26159867,
+  "tld": ".ne",
+  "near": "dz",
+  "site": [
+   "Reservas naturales del Air y el Teneré",
+   "1991",
+   "573"
+  ]
+ },
+ "ng": {
+  "area": 923768,
+  "population": 227882945,
+  "tld": ".ng",
+  "near": "bj",
+  "site": [
+   "Paisaje cultural de Sukur",
+   "1999",
+   "938"
+  ]
+ },
+ "ni": {
+  "area": 130373,
+  "population": 6823613,
+  "tld": ".ni",
+  "near": "cr",
+  "site": [
+   "La catedral de León",
+   "2011",
+   "1236"
+  ]
+ },
+ "nl": {
+  "area": 41850,
+  "population": 17877117,
+  "tld": ".nl",
+  "near": "be",
+  "site": [
+   "Schokland y sus alrededores",
+   "1995",
+   "739"
+  ]
+ },
+ "no": {
+  "area": 323802,
+  "population": 5519594,
+  "tld": ".no",
+  "near": "fi",
+  "site": [
+   "“Stavkirke” de Urnes",
+   "1979",
+   "58"
+  ]
+ },
+ "np": {
+  "area": 147181,
+  "population": 29694614,
+  "tld": ".np",
+  "near": "cn",
+  "site": [
+   "Valle de Katmandú",
+   "1979",
+   "121"
+  ]
+ },
+ "nr": {
+  "area": 21,
+  "population": 11875,
+  "tld": ".nr",
+  "near": null,
+  "money": "dólar australiano"
+ },
+ "nz": {
+  "area": 270467,
+  "population": 5200000,
+  "tld": ".nz",
+  "near": null,
+  "site": [
+   "Parque Nacional de Tongariro",
+   "1990",
+   "421"
+  ]
+ },
+ "om": {
+  "area": 309500,
+  "population": 5049269,
+  "tld": ".om",
+  "near": "sa",
+  "site": [
+   "Fuerte de Bahla",
+   "1987",
+   "433"
+  ]
+ },
+ "pa": {
+  "area": 75417,
+  "population": 4458759,
+  "tld": ".pa",
+  "near": "co",
+  "site": [
+   "Parque Nacional del Darién",
+   "1981",
+   "159"
+  ]
+ },
+ "pe": {
+  "area": 1285216,
+  "population": 33845617,
+  "tld": ".pe",
+  "near": "bo",
+  "site": [
+   "Santuario histórico de Machu Picchu",
+   "1983",
+   "274"
+  ]
+ },
+ "pg": {
+  "area": 462840,
+  "population": 10389635,
+  "tld": ".pg",
+  "near": "id",
+  "site": [
+   "Antiguo sitio agrícola de Kuk",
+   "2008",
+   "887"
+  ]
+ },
+ "ph": {
+  "area": 342353,
+  "population": 114891199,
+  "tld": ".ph",
+  "near": null,
+  "site": [
+   "Ciudad histórica de Vigan",
+   "1999",
+   "502"
+  ]
+ },
+ "pk": {
+  "area": 881912,
+  "population": 247504495,
+  "tld": ".pk",
+  "near": "af",
+  "site": [
+   "Taxila",
+   "1980",
+   "139"
+  ]
+ },
+ "pl": {
+  "area": 312679,
+  "population": 36687353,
+  "tld": ".pl",
+  "near": "by",
+  "site": [
+   "Ciudad vieja de Zamość",
+   "1992",
+   "564"
+  ]
+ },
+ "ps": {
+  "area": 6220,
+  "population": 5165775,
+  "tld": ".ps",
+  "near": "il",
+  "site": [
+   "Ciudad Vieja de Hebrón /Al-Khalil",
+   "2017",
+   "1565"
+  ]
+ },
+ "pt": {
+  "area": 92090,
+  "population": 11067026,
+  "tld": ".pt",
+  "near": "es",
+  "site": [
+   "Monasterio de Batalha",
+   "1983",
+   "264"
+  ]
+ },
+ "pw": {
+  "area": 459,
+  "population": 17727,
+  "tld": ".pw",
+  "near": null,
+  "site": [
+   "Laguna meridional de las Islas Rocosas",
+   "2012",
+   "1386"
+  ]
+ },
+ "py": {
+  "area": 406752,
+  "population": 6844146,
+  "tld": ".py",
+  "near": "ar",
+  "site": [
+   "Misiones jesuíticas de la Santísima Trinidad de Paraná y Jesús de Tavarengue",
+   "1993",
+   "648"
+  ]
+ },
+ "qa": {
+  "area": 11586,
+  "population": 3063005,
+  "tld": ".qa",
+  "near": "sa",
+  "site": [
+   "Sitio arqueológico de Al Zubarah",
+   "2013",
+   "1402"
+  ]
+ },
+ "ro": {
+  "area": 238391,
+  "population": 19061402,
+  "tld": ".ro",
+  "near": "bg",
+  "site": [
+   "Delta del Danubio",
+   "1991",
+   "588"
+  ]
+ },
+ "rs": {
+  "area": 88361,
+  "population": 6623183,
+  "tld": ".rs",
+  "near": "ba",
+  "site": [
+   "Stari Ras y Sopoćani",
+   "1979",
+   "96"
+  ]
+ },
+ "ru": {
+  "area": 17098242,
+  "population": 143826130,
+  "tld": ".ru",
+  "near": "az",
+  "site": [
+   "Lago Baikal",
+   "1996",
+   "754"
+  ]
+ },
+ "rw": {
+  "area": 26338,
+  "population": 13954471,
+  "tld": ".rw",
+  "near": "bi",
+  "site": [
+   "Parque Nacional de Nyungwe",
+   "2023",
+   "1697"
+  ]
+ },
+ "sa": {
+  "area": 2149690,
+  "population": 33702731,
+  "tld": ".sa",
+  "near": "iq",
+  "site": [
+   "‘Uruq Bani Maraud",
+   "2023",
+   "1699"
+  ]
+ },
+ "sb": {
+  "area": 28896,
+  "population": 800005,
+  "tld": ".sb",
+  "near": null,
+  "site": [
+   "Rennell Este",
+   "1998",
+   "854"
+  ]
+ },
+ "sc": {
+  "area": 452,
+  "population": 119773,
+  "tld": ".sc",
+  "near": null,
+  "site": [
+   "Atolón de Aldabra",
+   "1982",
+   "185"
+  ]
+ },
+ "sd": {
+  "area": 1886068,
+  "population": 50042791,
+  "tld": ".sd",
+  "near": "cf",
+  "site": [
+   "Gebel Barkal y sitios de la región napatea",
+   "2003",
+   "1073"
+  ]
+ },
+ "se": {
+  "area": 450295,
+  "population": 10536632,
+  "tld": ".se",
+  "near": "fi",
+  "site": [
+   "Skogskyrkogården",
+   "1994",
+   "558"
+  ]
+ },
+ "sg": {
+  "area": 710,
+  "population": 5917648,
+  "tld": ".sg",
+  "near": null,
+  "site": [
+   "Jardín botánico de Singapur",
+   "2015",
+   "1483"
+  ]
+ },
+ "si": {
+  "area": 20273,
+  "population": 2120461,
+  "tld": ".si",
+  "near": "at",
+  "site": [
+   "Grutas de Škocjan",
+   "1986",
+   "390"
+  ]
+ },
+ "sk": {
+  "area": 49037,
+  "population": 5426740,
+  "tld": ".sk",
+  "near": "at",
+  "site": [
+   "Vlkolínec",
+   "1993",
+   "622"
+  ]
+ },
+ "sl": {
+  "area": 71740,
+  "population": 8460512,
+  "tld": ".sl",
+  "near": "gn",
+  "site": [
+   "Complejo Gola-Tiwai",
+   "2025",
+   "1746"
+  ]
+ },
+ "sm": {
+  "area": 61,
+  "population": 33860,
+  "tld": ".sm",
+  "near": "it",
+  "site": [
+   "Centro Histórico de San Marino y Monte Titano",
+   "2008",
+   "1245"
+  ]
+ },
+ "sn": {
+  "area": 196722,
+  "population": 18077573,
+  "tld": ".sn",
+  "near": "gm",
+  "site": [
+   "Isla de Gorea",
+   "1978",
+   "26"
+  ]
+ },
+ "so": {
+  "area": 637657,
+  "population": 18358615,
+  "tld": ".so",
+  "near": "dj",
+  "money": "chelín somalí"
+ },
+ "sr": {
+  "area": 163820,
+  "population": 628886,
+  "tld": ".sr",
+  "near": "br",
+  "site": [
+   "Centro histórico de Paramaribo",
+   "2002",
+   "940"
+  ]
+ },
+ "ss": {
+  "area": 619745,
+  "population": 11483374,
+  "tld": ".ss",
+  "near": "cf",
+  "site": [
+   "Paisaje migratorio de Boma-Badingilo",
+   "2026",
+   "1808"
+  ]
+ },
+ "st": {
+  "area": 964,
+  "population": 230871,
+  "tld": ".st",
+  "near": null,
+  "site": [
+   "Las Roças de Santo Tomé y Príncipe: sistema agrícola colonial y migración forzada",
+   "2026",
+   "1750"
+  ]
+ },
+ "sv": {
+  "area": 21041,
+  "population": 6309624,
+  "tld": ".sv",
+  "near": "gt",
+  "site": [
+   "Sitio arqueológico de Joya de Cerén",
+   "1993",
+   "675"
+  ]
+ },
+ "sy": {
+  "area": 185180,
+  "population": 23594623,
+  "tld": ".sy",
+  "near": "iq",
+  "site": [
+   "Sitio de Palmira",
+   "1980",
+   "23"
+  ]
+ },
+ "sz": {
+  "area": 17364,
+  "population": 1230506,
+  "tld": ".sz",
+  "near": "mz",
+  "money": "lilangeni esuatiní"
+ },
+ "td": {
+  "area": 1284000,
+  "population": 19319064,
+  "tld": ".td",
+  "near": "cm",
+  "site": [
+   "Lagos de Unianga",
+   "2012",
+   "1400"
+  ]
+ },
+ "tg": {
+  "area": 56785,
+  "population": 8223850,
+  "tld": ".tg",
+  "near": "bj",
+  "site": [
+   "Kutammaku, el país de los Batammariba",
+   "2004",
+   "1140"
+  ]
+ },
+ "th": {
+  "area": 513120,
+  "population": 71702435,
+  "tld": ".th",
+  "near": "mm",
+  "site": [
+   "Ciudad histórica de Ayutthaya",
+   "1991",
+   "576"
+  ]
+ },
+ "tj": {
+  "area": 143100,
+  "population": 10389799,
+  "tld": ".tj",
+  "near": "af",
+  "site": [
+   "Sarazm",
+   "2010",
+   "1141"
+  ]
+ },
+ "tl": {
+  "area": 14874,
+  "population": 1384286,
+  "tld": ".tl",
+  "near": "id",
+  "money": "dólar estadounidense"
+ },
+ "tm": {
+  "area": 488100,
+  "population": 7364438,
+  "tld": ".tm",
+  "near": "af",
+  "site": [
+   "Kunya-Urgench",
+   "2005",
+   "1199"
+  ]
+ },
+ "tn": {
+  "area": 163610,
+  "population": 12200431,
+  "tld": ".tn",
+  "near": "dz",
+  "site": [
+   "Keruán",
+   "1988",
+   "499"
+  ]
+ },
+ "to": {
+  "area": 747,
+  "population": 104597,
+  "tld": ".to",
+  "near": null,
+  "money": "paanga tongano"
+ },
+ "tr": {
+  "area": 783562,
+  "population": 85325965,
+  "tld": ".tr",
+  "near": "am",
+  "site": [
+   "Éfeso",
+   "2015",
+   "1018"
+  ]
+ },
+ "tt": {
+  "area": 5130,
+  "population": 1367510,
+  "tld": ".tt",
+  "near": null,
+  "money": "dólar de Trinidad y Tobago"
+ },
+ "tv": {
+  "area": 26,
+  "population": 9816,
+  "tld": ".tv",
+  "near": null,
+  "money": "dólar australiano"
+ },
+ "tz": {
+  "area": 945087,
+  "population": 66617606,
+  "tld": ".tz",
+  "near": "bi",
+  "site": [
+   "Reserva de caza de Selous",
+   "1982",
+   "199"
+  ]
+ },
+ "ua": {
+  "area": 603500,
+  "population": 37732836,
+  "tld": ".ua",
+  "near": "by",
+  "site": [
+   "Lvov – Conjunto del centro histórico",
+   "1998",
+   "865"
+  ]
+ },
+ "ug": {
+  "area": 241550,
+  "population": 48656601,
+  "tld": ".ug",
+  "near": "cd",
+  "site": [
+   "Bosque impenetrable de Bwindi",
+   "1994",
+   "682"
+  ]
+ },
+ "us": {
+  "area": 9372610,
+  "population": 336755052,
+  "tld": ".us",
+  "near": "ca",
+  "site": [
+   "Estatua de la Libertad",
+   "1984",
+   "307"
+  ]
+ },
+ "uy": {
+  "area": 181034,
+  "population": 3388081,
+  "tld": ".uy",
+  "near": "ar",
+  "site": [
+   "Paisaje cultural industrial de Fray Bentos",
+   "2015",
+   "1464"
+  ]
+ },
+ "uz": {
+  "area": 447400,
+  "population": 35652307,
+  "tld": ".uz",
+  "near": "af",
+  "site": [
+   "Itchan Kala",
+   "1990",
+   "543"
+  ]
+ },
+ "va": {
+  "area": 0.44,
+  "tld": ".va",
+  "near": "it",
+  "site": [
+   "Ciudad del Vaticano",
+   "1984",
+   "286"
+  ]
+ },
+ "vc": {
+  "area": 389,
+  "population": 101323,
+  "tld": ".vc",
+  "near": null,
+  "money": "dólar del Caribe Oriental"
+ },
+ "ve": {
+  "area": 916445,
+  "population": 28300854,
+  "tld": ".ve",
+  "near": "br",
+  "site": [
+   "Coro y su puerto",
+   "1993",
+   "658"
+  ]
+ },
+ "vn": {
+  "area": 331212,
+  "population": 100352192,
+  "tld": ".vn",
+  "near": "kh",
+  "site": [
+   "Santuario de My Son",
+   "1999",
+   "949"
+  ]
+ },
+ "vu": {
+  "area": 12189,
+  "population": 320409,
+  "tld": ".vu",
+  "near": null,
+  "site": [
+   "Dominios del jefe Roi Mata",
+   "2008",
+   "1280"
+  ]
+ },
+ "ws": {
+  "area": 2842,
+  "population": 216663,
+  "tld": ".ws",
+  "near": null,
+  "money": "tala samoano"
+ },
+ "ye": {
+  "area": 527968,
+  "population": 39390799,
+  "tld": ".ye",
+  "near": "om",
+  "site": [
+   "Ciudad vieja de Sana’a",
+   "1986",
+   "385"
+  ]
+ },
+ "za": {
+  "area": 1221037,
+  "population": 63212384,
+  "tld": ".za",
+  "near": "bw",
+  "site": [
+   "Robben Island",
+   "1999",
+   "916"
+  ]
+ },
+ "zm": {
+  "area": 752612,
+  "population": 20723965,
+  "tld": ".zm",
+  "near": "ao",
+  "site": [
+   "Mosi-oa-Tunya – Cataratas Victoria",
+   "1989",
+   "509"
+  ]
+ },
+ "zw": {
+  "area": 390757,
+  "population": 16340822,
+  "tld": ".zw",
+  "near": "bw",
+  "site": [
+   "Montes Matobo",
+   "2003",
+   "306"
+  ]
+ }
+}
