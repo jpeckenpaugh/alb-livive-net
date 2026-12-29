@@ -113,7 +113,7 @@
   "mg": {"name": "Madagascar", "capital": "Antananarivo", "region": "africa", "languages": ["french"], "aliases": []},
   "mh": {"name": "Islas Marshall", "capital": "Majuro", "region": "oceania", "languages": ["english"], "aliases": []},
   "mk": {"name": "Macedonia del Norte", "capital": "Skopje", "region": "europe", "languages": ["macedonian"], "aliases": ["Macedonia"]},
-  "ml": {"name": "Malí", "capital": "Bamako", "region": "africa", "languages": ["french"], "aliases": []},
+  "ml": {"name": "Mali", "capital": "Bamako", "region": "africa", "languages": ["french"], "aliases": ["Malí"]},
   "mm": {"name": "Myanmar", "capital": "Naipyidó", "region": "asia", "languages": ["burmese"], "aliases": ["Birmania"]},
   "mn": {"name": "Mongolia", "capital": "Ulán Bator", "region": "asia", "languages": ["mongolian"], "aliases": []},
   "mr": {"name": "Mauritania", "capital": "Nuakchot", "region": "africa", "languages": ["arabic"], "aliases": []},

@@ -7,11 +7,14 @@ for human review instead of being changed in `locales/<locale>/`.
 
 ## Verification status
 
-The review agent had no shell/test tool in its environment. **No test or build
-was run by this agent.** The coordinator runs `npm test`,
-`node --test localization.test.mjs`, `npm run build` and `npm run build:pages`
-after importing this work. Do not treat this report as a record that those
-commands passed.
+The initial migration check failed on the Spanish display name for `ml`.
+The pack now preserves `Mali` from the source and accepts `Malí` as a search alias.
+Neither the source data nor the test expectations changed.
+
+Local verification passed for the 17 localization tests, two scoring tests,
+standalone build and Pages build. A mobile-width Chromium smoke test selected
+each language, loaded eight flags and revealed a localized roulette clue.
+The editorial and recording checks below remain open.
 
 ## Language coverage
 
