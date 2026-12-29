@@ -1,3 +1,4 @@
+import {publicRoot} from './static.js'
 import {scoreRound,flagPoints,bonusPoints} from './scoring.mjs'
 import {study,factCard,roundFact} from './study.js'
 import {roster,showProfiles,portrait,record} from './profiles.js'
@@ -19,7 +20,7 @@ const pairings={
  4:[[0,1],[2,3],[1,2],[3,0],[0,2],[1,3]]
 }
 const main=document.querySelector('main'), dialog=document.querySelector('dialog')
-const flag=c=>`<img alt="" src="${new URL(`./assets/banderas/${c}.svg`,import.meta.url).href}">`
+const flag=c=>`<img alt="" src="${import.meta.env.MODE==='pages'?'/assets/banderas/'+c+'.svg':new URL(`./assets/banderas/${c}.svg`,import.meta.url).href}">`
 const globe=geoPath(geoOrthographic().scale(69).translate([75,75]).rotate([33,-15]))
 const art=`<div class="art"><svg viewBox="0 0 500 166" aria-hidden="true">
 <path d="M18 104 Q60 19 132 78 C193 137 87 145 136 94 S280 134 371 83 Q451 41 481 91" stroke="#68baba" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
@@ -93,7 +94,7 @@ function home(){
   target=null
   next()}
  main.querySelector('.help').onclick=()=>{
- dialog.innerHTML='<h2>Cómo jugar</h2><p>Gira la ruleta para revelar una pista sobre la bandera secreta. Elige una bandera. Si fallas, queda descartada y pasa el turno.</p><p>Compartan el dispositivo y las pistas. La bandera vale 100 puntos. Después, cada jugador puede ganar 50 puntos si encuentra el país en el mapa. Cada uno confirma una sola respuesta. Jueguen tantas rondas como quieran.</p><p>El modo rápido usa números y no guarda estadísticas. En un torneo todos se enfrentan una vez. Gana quien sume más puntos, incluido el mapa. Si hay empate, se comparte el primer puesto. Las pistas de color se refieren a los colores principales, sin detalles pequeños. Fácil tiene 8 banderas, media 16 y difícil 24.</p><a href="/creditos.txt" target="_blank" rel="noopener">Créditos</a><button class="primary">Entendido</button>'
+ dialog.innerHTML='<h2>Cómo jugar</h2><p>Gira la ruleta para revelar una pista sobre la bandera secreta. Elige una bandera. Si fallas, queda descartada y pasa el turno.</p><p>Compartan el dispositivo y las pistas. La bandera vale 100 puntos. Después, cada jugador puede ganar 50 puntos si encuentra el país en el mapa. Cada uno confirma una sola respuesta. Jueguen tantas rondas como quieran.</p><p>El modo rápido usa números y no guarda estadísticas. En un torneo todos se enfrentan una vez. Gana quien sume más puntos, incluido el mapa. Si hay empate, se comparte el primer puesto. Las pistas de color se refieren a los colores principales, sin detalles pequeños. Fácil tiene 8 banderas, media 16 y difícil 24.</p><a href="'+publicRoot+'/creditos.txt"  target="_blank" rel="noopener">Créditos</a><button class="primary">Entendido</button>'
  dialog.querySelector('button').onclick=()=>dialog.close();dialog.showModal()
  }
 }

@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test scoring.test.mjs",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "build:pages": "vite build --mode pages"
   },
   "keywords": [],
   "author": "",

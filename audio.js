@@ -1,3 +1,4 @@
+import {publicRoot} from './static.js'
 const voices = {mx0:'México', es1:'España · femenina', es0:'España · masculina'}
 const turns = ['one','two','three','four']
 let sound = localStorage.getItem('sound') !== 'off'
@@ -24,7 +25,7 @@ export function fanfare(name){
   if(id!==generation||version!==musicVersion)return
   try{
    if(!cues.has(name)){
-    const response=await fetch('/show/'+name+'.wav')
+    const response=await fetch(publicRoot+'/show/'+name+'.wav')
     if(!response.ok)return
     cues.set(name,await context.decodeAudioData(await response.arrayBuffer()))
    }
@@ -131,7 +132,7 @@ async function schedule(keys,correct,id){
   if(correct!==undefined)time=availableAt=effect(correct,time)
   if(!voice)return
   const buffers=await Promise.all(keys.map(async key=>{
-   const response=await fetch('/audio/'+selected+'-'+key+'.mp3')
+   const response=await fetch(publicRoot+'/audio/'+selected+'-'+key+'.mp3')
    if(!response.ok)throw Error('Audio')
    return context.decodeAudioData(await response.arrayBuffer())
   }))

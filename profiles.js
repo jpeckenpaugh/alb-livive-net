@@ -1,3 +1,4 @@
+import {publicRoot} from './static.js'
 const key='banderas.profiles.v1'
 const saved=JSON.parse(localStorage.getItem(key)||'{}')
 const profiles=saved.profiles||[]
@@ -10,7 +11,7 @@ function save(){
 }
 export function portrait(person){
  const image=new Image()
- image.src='/avatars/'+person.avatar+'.svg'
+ image.src=publicRoot+'/avatars/'+person.avatar+'.svg'
  image.className='portrait'
  image.alt=''
  return image
