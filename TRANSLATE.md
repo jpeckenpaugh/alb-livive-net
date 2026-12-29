@@ -116,3 +116,30 @@ Give each agent the same schema, glossary, sample records and acceptance tests. 
 - [ ] Test long labels, wheel text, flag cards, zoom controls, dialogs and scoreboards on phones, tablets and desktops in both orientations.
 - [ ] Play solo, four-player and tournament rounds. Check wrong map selections, passes, ties, voice settings, reduced motion, profile history and quiz isolation.
 - [ ] Run the scoring tests and both builds described in [README.md](README.md). Smoke-test the live menu, one full round, the encyclopedia and the quiz in each released language.
+
+## Local voice recordings
+
+Run from the checkout that will serve the game. The original Spanish files stay intact.
+
+```sh
+make voices-plan                     # count missing or outdated MP3s offline
+make voices-sample                   # three previews per language in .voices/samples/
+make voices VOICE_LOCALES=en-US      # generate only US English
+make voices                          # generate all three translated packs
+make voices-check                    # fail if any expected recording lacks its current input stamp
+```
+
+Requires Node, Python 3, curl and uv. On Linux x86_64 with glibc and sha256sum,
+Make can fetch a pinned uv automatically. The first synthesis downloads Python
+3.12 if needed, Piper, lameenc and about 63 MB per voice. Synthesis runs locally.
+The game runtime supplies each script and filename. The generator expands area
+units and domain names for speech. Rerun after interruptions or translation edits.
+Each completed MP3 in public/audio/ carries an ID3 comment identifying its inputs.
+Missing or mismatched stamps trigger replacement, including hand-edited files
+without stamps. The check verifies stamps only. Listen for pronunciation issues
+before committing recordings. No target commits or publishes audio.
+
+Piper medium model cards and dataset credits are available for
+[US English LJ Speech](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD),
+[French SIWIS](https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD)
+and [Brazilian Portuguese Faber](https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD).
