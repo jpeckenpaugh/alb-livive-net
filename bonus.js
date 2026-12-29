@@ -81,10 +81,9 @@ export function mountMap(svg,select){
  svg.onpointerup=e=>{
   if(!fingers.delete(e.pointerId)||moved)return
   const hit=document.elementFromPoint(e.clientX,e.clientY)
-  if(!svg.contains(hit)||!hit.dataset.place)return
-  choice=hit.dataset.place
+  choice=svg.contains(hit)?hit.dataset.place||null:null
   svg.querySelectorAll('.chosen').forEach(el=>el.classList.remove('chosen'))
-  svg.querySelectorAll('[data-place="'+choice+'"]').forEach(el=>el.classList.add('chosen'))
+  if(choice)svg.querySelectorAll('[data-place="'+choice+'"]').forEach(el=>el.classList.add('chosen'))
   select(choice)
  }
  draw()

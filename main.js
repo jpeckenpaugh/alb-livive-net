@@ -1,8 +1,9 @@
+import {scoreRound,flagPoints,bonusPoints} from './scoring.mjs'
 import {study,factCard,roundFact} from './study.js'
 import {roster,showProfiles,portrait,record} from './profiles.js'
 import {mountMap} from './bonus.js'
 import '@fontsource-variable/nunito'
-import {controls,stopVoice,answer,spinSound,readClue,fanfare} from './audio.js'
+import {controls,stopVoice,answer,spinSound,readClue,fanfare,introduceRound,mapHandoff,announceStandings} from './audio.js'
 import atlas from 'world-atlas/countries-110m.json'
 import {feature} from 'topojson-client'
 import {geoPath,geoOrthographic,geoNaturalEarth1} from 'd3-geo'
@@ -98,6 +99,7 @@ function home(){
 }
 home()
 const name=i=>team[i]?.name||'Jugador '+(i+1)
+const playerLabel=i=>team[i]?'Jugador '+(i+1)+' · '+name(i):name(i)
 const rotate=steps=>active[(active.indexOf(turn)+steps)%active.length]
 function identify(el,i,text){
  el.textContent=text
@@ -109,10 +111,12 @@ function standings(){
  <h1>Clasificación final</h1><div class="ranking"></div>
  <button class="primary">Volver al inicio</button></section>`
  const order=scores.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a])
+ const winners=order.filter(i=>scores[i]===scores[order[0]])
+ announceStandings(winners,players)
  for(const i of order){
   const row=document.createElement('div')
   const rank=order.findIndex(j=>scores[j]===scores[i])+1
-  identify(row,i,(rank===1?'🏆 ':rank+'. ')+name(i)+' · '+scores[i]+' pts')
+  identify(row,i,(rank===1?'🏆 ':rank+'. ')+playerLabel(i)+' · '+scores[i]+' pts')
   main.querySelector('.ranking').append(row)
  }
  main.querySelector('button').onclick=home
@@ -125,6 +129,7 @@ function next(){
  turn=schedule?active[0]:round%players
  round++
  fanfare(round===1?'start':'round')
+ introduceRound(round===1,players>1?turn:null)
  target=pick(countries.filter(c=>c!==target))
  board=shuffle([target,...shuffle(countries.filter(c=>c!==target)).slice(0,sizes[level]-1)])
  remaining=questions.map((_,i)=>i)
@@ -175,7 +180,7 @@ function next(){
  }
  buttons.forEach((b,i)=>b.onclick=()=>{
  answer(board[i][0],board[i]===target,players>1?rotate(1):null)
- if(board[i]===target){scores[turn]+=100;bonus([]);return}
+ if(board[i]===target){bonus([]);return}
  b.classList.add('out')
  turn=rotate(1)
  ready=!remaining.length
@@ -184,17 +189,17 @@ function next(){
  main.querySelector('h2').scrollIntoView({block:'nearest'})
  })
 }
-const bonusPoints=50
 function bonus(picks){
  const player=rotate(picks.length)
  const [code,,country]=target
  main.innerHTML=`<section class="handoff">
  <strong class="marquee"></strong>${flag(code)}<h1>${country}</h1>
- <div class="reward">Bonus de mapa · +${bonusPoints} puntos</div>
+ <div class="reward">Bonus de mapa · ${bonusPoints} puntos si aciertas</div>
  <h2></h2><p>${players>1?'Pasa el dispositivo y deja que cada persona elija en privado.':'Encuentra el país en el mapa. Tienes un intento.'}</p>
  <button class="primary">Abrir mapa →</button></section>`
- main.querySelector('strong').textContent=picks.length?'Respuesta guardada':name(turn)+' acertó la bandera · +100 puntos'
- identify(main.querySelector('h2'),player,'Turno de '+name(player))
+ main.querySelector('strong').textContent=picks.length?'Respuesta guardada':name(turn)+' acertó la bandera · +'+flagPoints+' puntos'
+ identify(main.querySelector('h2'),player,'Turno de '+playerLabel(player))
+ if(picks.length)mapHandoff(player)
  window.scrollTo(0,0)
  main.querySelector('button').onclick=()=>{
   main.innerHTML=`<section class="bonus">
@@ -205,46 +210,52 @@ function bonus(picks){
   <div class="map-tools"><button data-zoom="2" aria-label="Acercar">+</button><button data-zoom="0.5" aria-label="Alejar">−</button><button data-zoom="reset">Ver todo</button></div></div>
   <div class="actions"><button class="help">Pasar</button><button class="primary" disabled>Confirmar ubicación</button></div>
   </section>`
-  main.querySelector('.reward').textContent=name(player)+' · '+(picks.length+1)+' de '+active.length+' · +'+bonusPoints+' pts'
+  main.querySelector('.reward').textContent=name(player)+' · '+(picks.length+1)+' de '+active.length+' · '+bonusPoints+' pts si aciertas'
   const confirm=main.querySelector('.primary')
   let selected=null
   mountMap(main.querySelector('svg'),place=>{
    selected=place
-   confirm.disabled=false
+   confirm.disabled=!place
   })
   function finish(place){
+   if(!confirm.isConnected)return
    picks.push({player,place})
    if(picks.length<active.length){bonus(picks);return}
-   for(const pick of picks){
-    const correct=pick.place===code
-    if(correct)scores[pick.player]+=bonusPoints
-    record(team[pick.player],pick.player===turn,correct)
+   const outcomes=scoreRound(picks,turn,code)
+   for(const outcome of outcomes){
+    scores[outcome.player]+=outcome.points
+    record(team[outcome.player],outcome)
    }
-   result(picks)
+   result(outcomes)
   }
   confirm.onclick=()=>finish(selected)
   main.querySelector('.help').onclick=()=>finish(null)
  }
 }
-function result(picks){
+function result(outcomes){
  const [code,id,country,region,capital,language]=target
  const fact=roundFact(target)
  const land=world.features.find(f=>+f.id===id)
  const projection=geoNaturalEarth1().fitSize([500,260],world),path=geoPath(projection)
  const [x,y]=projection([...target[7]].reverse())
- main.innerHTML=`<section class="result"><div class="country"><h2></h2>${flag(code)}<h1>${country}</h1>${region}</div>
+ main.innerHTML=`<section class="result"><div class="country"><h2></h2>${flag(code)}<h1>${country}</h1>${region}<div class="totals" role="status"></div></div>
  <div class="discovery"><svg viewBox="0 0 500 260"><path fill="#9bcac9" stroke="white" stroke-width=".6" d="${path(world)}"/><path fill="#f14936" d="${land?path(land):''}"/><circle cx="${x}" cy="${y}" r="3" fill="#f14936"/><circle cx="${x}" cy="${y}" r="13" stroke="#f14936" fill="none" stroke-width="2"/></svg>${factCard(target,fact.topic)}</div>
- <div class="facts"><div class="totals"></div>${['ps','nr','ch'].includes(code)?'Sede de gobierno':'Capital'} · ${capital}<br>Un idioma · ${language}<br><button id="replay">▶ Escuchar · ${fact.title}</button><button class="primary">Siguiente ronda →</button><button class="help">Volver al inicio</button></div></section>`
- for(const {player,place} of picks){
+ <div class="facts">${['ps','nr','ch'].includes(code)?'Sede de gobierno':'Capital'} · ${capital}<br>Un idioma · ${language}<br><button id="replay">▶ Escuchar · ${fact.title}</button><button class="primary">Siguiente ronda →</button><button class="help">Volver al inicio</button></div></section>`
+ const allCorrect=outcomes.every(o=>o.correct)
+ for(const {player,place,correct,bonus} of outcomes){
   const row=document.createElement('div')
-  const guess=countries.find(c=>c[0]===place)?.[2]||'Pasó'
-  row.textContent=name(player)+' · '+guess+' · +'+(place===code?bonusPoints:0)+' del mapa · '+scores[player]+' pts en total'
+  const guess=countries.find(c=>c[0]===place)?.[2]
+  row.className=correct?'hit':place?'miss':'pass'
+  const verdict=correct?'✓ Acierto':place?'✗ Incorrecto':'Pasó'
+  const label=document.createElement('b')
+  label.textContent=name(player)+' · '+scores[player]+' pts en total'
+  row.append(label,document.createElement('br'), 'Mapa · '+verdict+(guess?' · '+guess:'')+' · +'+bonus+' pts')
   main.querySelector('.totals').append(row)
  }
- fanfare('finish')
+ if(allCorrect)fanfare('finish')
  controls(code,fact.clips)
  readClue(fact.clips)
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(allCorrect&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  for(let i=0;i<42;i++){
  const bit=document.createElement('i')
  bit.className='confetti'
@@ -255,7 +266,7 @@ function result(picks){
  main.querySelector('.result').append(bit)
  }
  }
- main.querySelector('h2').textContent='👍 ¡Bien, '+name(turn)+'! +100 puntos'
+ main.querySelector('h2').textContent='Bandera · '+name(turn)+' · +'+flagPoints+' pts'
  const advance=main.querySelector('.primary')
  const last=schedule&&round===schedule.length
  if(schedule)advance.textContent=last?'Ver clasificación →':'Siguiente duelo →'

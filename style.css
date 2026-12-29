@@ -262,3 +262,6 @@ dialog::backdrop{background:#12345477}
  .game .audio{grid-template-columns:1fr 1fr 1.4fr .8fr 1.2fr}
  .game .music-toggle{grid-column:auto;padding:3px}
 }
+.result .totals{margin:14px auto 0}
+.totals .miss{background:#fff0ec;color:#932d23}
+.totals .pass{background:#eef3f8;color:#435b75}

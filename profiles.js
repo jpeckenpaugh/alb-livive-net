@@ -15,12 +15,12 @@ export function portrait(person){
  image.alt=''
  return image
 }
-export function record(person,won,map){
+export function record(person,{won,correct,points}){
  if(!person)return
  person.rounds++
  person.wins+=Number(won)
- person.maps+=Number(map)
- person.points+=(won?100:0)+(map?50:0)
+ person.maps+=Number(correct)
+ person.points+=points
  save()
 }
 function editor(person,done){

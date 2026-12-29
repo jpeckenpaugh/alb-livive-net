@@ -36,8 +36,8 @@ export function fanfare(name){
    sting={source,volume}
    const when=Math.max(context.currentTime,availableAt)
    play(source,volume,when)
-   // The last second is a soft reverb tail. Let the fact start over it.
-   if(name==='finish')availableAt=when+.85
+   // Let the opening notes land before speaking over the soft tail.
+   availableAt=when+({start:.42,round:.28,finish:.85})[name]
   }catch{ /* A missing cue should never block the spoken clue. */ }
  })
 }
@@ -148,6 +148,27 @@ async function schedule(keys,correct,id){
   if(error&&id===generation)error.textContent='No se pudo reproducir el audio. Prueba de nuevo.'
  }
 }
+export function introduceRound(first,player){
+ if(!sound||!voice)return
+ unlockAudio()
+ const clips=[]
+ if(first)clips.push(player===null?'host-solo':'host-welcome')
+ if(player!==null)clips.push(turns[player])
+ if(clips.length)enqueue(clips)
+}
+
+export function mapHandoff(player){
+ readClue([turns[player]])
+}
+
+export function announceStandings(winners,count){
+ if(!sound||!voice)return
+ unlockAudio()
+ if(winners.length===1)enqueue(['host-'+turns[winners[0]]])
+ else if(winners.length===count)enqueue(['host-all'])
+ else enqueue(['host-tie',...winners.map(i=>'host-player-'+turns[i])])
+}
+
 export function answer(code,correct,next){
  const keys=[code,correct?'ok':'bad']
  if(!correct&&next!==null)keys.push(turns[next])
