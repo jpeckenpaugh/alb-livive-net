@@ -1,4 +1,4 @@
-TRANSLATE_MODEL ?= opencode/deepseek-v4.1-flash-free
+TRANSLATE_MODEL ?= opencode-go/deepseek-v4.1-flash
 export TRANSLATE_MODEL
 
 .PHONY: translate-plan translate-check translate

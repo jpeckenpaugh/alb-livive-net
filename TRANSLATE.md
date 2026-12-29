@@ -14,14 +14,14 @@ make translate
 
 The first target prints the order. The second checks dependencies, the model catalog and the effective OpenCode agent configuration without requesting a completion. Only **make translate** launches model sessions. It uses the configured OpenCode account and sends prompts and relevant project content to the selected provider. Local-only refers to Git, not offline inference. Model access, quotas and costs depend on your account.
 
-The default is `opencode/deepseek-v4.1-flash-free` (DeepSeek V4.1 Flash). To use OpenCode Go, set the model explicitly on both commands.
+All five agents default to the paid OpenCode Go model `opencode-go/deepseek-v4.1-flash`. The launcher accepts only OpenCode Go routes and never falls back to a free model. To explicitly select the faster Go variant, use the same override on both commands.
 
 ```sh
-make translate-check TRANSLATE_MODEL=opencode-go/deepseek-v4.1-flash
-make translate TRANSLATE_MODEL=opencode-go/deepseek-v4.1-flash
+make translate-check TRANSLATE_MODEL=opencode-go/deepseek-v4.1-flash-fast
+make translate TRANSLATE_MODEL=opencode-go/deepseek-v4.1-flash-fast
 ```
 
-The Go `deepseek-v4.1-flash-fast` route is also accepted with the same provider prefix. There is no automatic provider or model fallback. Listing a model does not confirm available credits. See [OpenCode v2 permissions](https://opencode.ai/docs/permissions/) for the rules used by the launcher.
+Listing a model does not confirm available credits. See [OpenCode v2 permissions](https://opencode.ai/docs/permissions/) for the rules used by the launcher.
 
 ### What the launcher does
 

@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = os.environ.get("TRANSLATE_MODEL", "opencode/deepseek-v4.1-flash-free")
+MODEL = os.environ.get("TRANSLATE_MODEL", "opencode-go/deepseek-v4.1-flash")
 LANGUAGES = {
     "es": "Spanish reference pack and internationalization foundation",
     "en-US": "US English, Guess the Flag",
@@ -21,7 +21,7 @@ PACK = ("interface", "countries", "questions", "facts", "narration")
 SHARED = ("main.js", "audio.js", "profiles.js", "study.js", "bonus.js", "style.css",
           "index.html", "questions.mjs", "figures.mjs", "i18n/*", "localization.test.mjs")
 ROLES = {**LANGUAGES, "review": "Integration, regression tests and local review report"}
-MODELS = {"opencode/deepseek-v4.1-flash-free", "opencode-go/deepseek-v4.1-flash",
+MODELS = {"opencode-go/deepseek-v4.1-flash",
           "opencode-go/deepseek-v4.1-flash-fast"}
 
 
