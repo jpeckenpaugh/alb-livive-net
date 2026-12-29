@@ -2,7 +2,7 @@ import {study,factCard,roundFact} from './study.js'
 import {roster,showProfiles,portrait,record} from './profiles.js'
 import {mountMap} from './bonus.js'
 import '@fontsource-variable/nunito'
-import {controls,stopVoice,answer,spinSound,readClue} from './audio.js'
+import {controls,stopVoice,answer,spinSound,readClue,fanfare} from './audio.js'
 import atlas from 'world-atlas/countries-110m.json'
 import {feature} from 'topojson-client'
 import {geoPath,geoOrthographic,geoNaturalEarth1} from 'd3-geo'
@@ -36,6 +36,7 @@ function group(labels,selected,start){
  return '<div class="choices">'+labels.map((l,i)=>`<button type="button" aria-pressed="${selected===i}" data-i="${i}">${start===0?'':icon(start+i)}${l}</button>`).join('')+'</div>'
 }
 function home(){
+ const entering=!main.querySelector('header')
  stopVoice()
  main.innerHTML=`<header>${art}<h1>Adivina la <span>Bandera</span></h1></header>
  <form><div class="roster-title">Jugadores<button type="button" class="manage">Mis jugadores →</button></div>
@@ -45,6 +46,7 @@ function home(){
  ${players>=3?`<label class="quick league"><input type="checkbox" ${tournament?'checked':''}> Torneo · ${pairings[players].length} duelos de dos</label>`:''}
  <label>Dificultad</label>${group(['Fácil · 8','Media · 16','Difícil · 24'],level,2)}
  <button class="primary">▶ &nbsp; Jugar</button></form><nav class="home-links"><button class="manage book">📖 Enciclopedia</button><button class="help">ⓘ Cómo jugar</button></nav>`
+ if(entering)main.querySelector('header').classList.add('opening')
  controls()
  main.querySelector(".book").onclick=()=>study(main,home,flag,shuffle)
  const manage=()=>showProfiles(main,home,()=>{
@@ -122,12 +124,13 @@ function next(){
  active=schedule?schedule[round]:scores.map((_,i)=>i)
  turn=schedule?active[0]:round%players
  round++
+ fanfare(round===1?'start':'round')
  target=pick(countries.filter(c=>c!==target))
  board=shuffle([target,...shuffle(countries.filter(c=>c!==target)).slice(0,sizes[level]-1)])
  remaining=questions.map((_,i)=>i)
  clues=[]
  ready=busy=false
- main.innerHTML=`<section class="game"><div class="turn"><button class="back">← Inicio</button> ${schedule?'Duelo '+round+' de '+schedule.length:'Ronda '+round}<div id="score"></div><h2></h2>
+ main.innerHTML=`<section class="game"><div class="turn"><button class="back">← Inicio</button> <b class="marquee">${schedule?'Duelo '+round+' de '+schedule.length:'Ronda '+round}</b><div id="score"></div><h2></h2>
  <div class="wheel"><div class="disk">${labels.map((q,i)=>`<b style="transform:rotate(${45*i}deg) translateY(-77px)">${q}</b>`).join('')}</div><button id="spin">Girar</button></div>
  <p role="status"></p><div id="history"></div></div><div class="grid">${board.map(c=>`<button disabled>${flag(c[0])}${c[2]}</button>`).join('')}</div></section>`
  controls()
@@ -140,6 +143,7 @@ function next(){
  }
  function update(msg){
  identify(main.querySelector('h2'),turn,'Turno de '+name(turn))
+ Array.from(main.querySelector('#score').children).forEach((badge,i)=>badge.classList.toggle('leading',active[i]===turn))
  spin.disabled=ready||busy
  buttons.forEach(b=>b.disabled=!ready||b.classList.contains('out'))
  status.textContent=msg
@@ -185,7 +189,7 @@ function bonus(picks){
  const player=rotate(picks.length)
  const [code,,country]=target
  main.innerHTML=`<section class="handoff">
- <strong></strong>${flag(code)}<h1>${country}</h1>
+ <strong class="marquee"></strong>${flag(code)}<h1>${country}</h1>
  <div class="reward">Bonus de mapa · +${bonusPoints} puntos</div>
  <h2></h2><p>${players>1?'Pasa el dispositivo y deja que cada persona elija en privado.':'Encuentra el país en el mapa. Tienes un intento.'}</p>
  <button class="primary">Abrir mapa →</button></section>`
@@ -237,6 +241,7 @@ function result(picks){
   row.textContent=name(player)+' · '+guess+' · +'+(place===code?bonusPoints:0)+' del mapa · '+scores[player]+' pts en total'
   main.querySelector('.totals').append(row)
  }
+ fanfare('finish')
  controls(code,fact.clips)
  readClue(fact.clips)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){

@@ -231,3 +231,34 @@ dialog::backdrop{background:#12345477}
  .result .learn{margin:10px 0 0}
 }
 .learn .featured{background:#d5f5e9;border-left:4px solid #009f89;padding-left:10px;border-radius:6px}
+
+/* Studio lights and round titles */
+.marquee{display:inline-block;background:#19375c;color:#fff;border:2px solid #f7c659;box-shadow:0 3px #d8942e;border-radius:24px;padding:5px 12px;font-size:.9em;font-weight:1000;letter-spacing:.02em}
+.marquee:before,.marquee:after{content:'✦';color:#ffdb72;margin:0 5px}
+.wheel:before{content:'';position:absolute;inset:-4px;border-radius:50%;background:repeating-conic-gradient(#ffdc77 0 2deg,#19375c 2deg 12deg)}
+.wheel:after{border-top-color:#f75b47;filter:drop-shadow(0 1px 1px #19375c)}
+#score{margin:7px auto}
+#score div{padding:3px 8px;border-radius:12px}
+#score .leading{background:#fff2c9;color:#664007}
+#spin:enabled{border-color:#ffe69d;box-shadow:0 3px 0 #19375c44}
+.handoff strong{margin:3px auto 8px}
+.result .country h2{color:#067b70}
+@media(prefers-reduced-motion:no-preference){
+ main>section,.opening{animation:studio-in .29s ease-out both}
+ .marquee,.result .featured{animation:reveal .38s ease-out both}
+ .game .grid button:not(.out){animation:deal .32s ease-out both}
+ .game .grid button:nth-child(2n){animation-delay:.04s}
+ .game .grid button:nth-child(3n){animation-delay:.08s}
+ .game .grid button:nth-child(4n){animation-delay:.12s}
+ button{transition:background-color .15s,border-color .15s,scale .14s}
+ button:enabled:active{scale:.97}
+ #score div{transition:background-color .23s}
+}
+@keyframes studio-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:scale(.92)}70%{transform:scale(1.025)}to{opacity:1;transform:none}}
+@keyframes deal{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+.audio .music-toggle{grid-column:1/-1;justify-self:center;border:0;background:transparent;padding:4px 12px;min-height:32px}
+@media (max-height:540px) and (orientation:landscape) and (min-width:640px){
+ .game .audio{grid-template-columns:1fr 1fr 1.4fr .8fr 1.2fr}
+ .game .music-toggle{grid-column:auto;padding:3px}
+}

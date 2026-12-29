@@ -4,7 +4,43 @@ let sound = localStorage.getItem('sound') !== 'off'
 let voice = localStorage.getItem('voice') !== 'off'
 let selected = localStorage.getItem('speaker')
 if (!Object.hasOwn(voices,selected)) selected='mx0'
+let music=localStorage.getItem('music')!=='off'
 let context, generation=0
+let sting, musicVersion=0
+const cues=new Map()
+function fadeMusic(){
+ musicVersion++
+ if(!sting)return
+ const t=context.currentTime
+ sting.volume.gain.setTargetAtTime(0,t,.025)
+ sting.source.stop(t+.12)
+ sting=null
+}
+export function fanfare(name){
+ if(!music||!sound||!window.AudioContext)return
+ unlockAudio()
+ const id=generation,version=musicVersion
+ queue=queue.then(async()=>{
+  if(id!==generation||version!==musicVersion)return
+  try{
+   if(!cues.has(name)){
+    const response=await fetch('/show/'+name+'.wav')
+    if(!response.ok)return
+    cues.set(name,await context.decodeAudioData(await response.arrayBuffer()))
+   }
+   if(id!==generation||version!==musicVersion)return
+   const source=context.createBufferSource(),volume=context.createGain()
+   source.buffer=cues.get(name)
+   volume.gain.value=name==='round' ? .38 : .55
+   volume.connect(context.destination)
+   sting={source,volume}
+   const when=Math.max(context.currentTime,availableAt)
+   play(source,volume,when)
+   // The last second is a soft reverb tail. Let the fact start over it.
+   if(name==='finish')availableAt=when+.85
+  }catch{ /* A missing cue should never block the spoken clue. */ }
+ })
+}
 const active=new Set()
 let queue=Promise.resolve()
 let availableAt=0
@@ -16,6 +52,7 @@ function unlockAudio(){
  context.resume().catch(()=>{})
 }
 export function spinSound(steps,seconds){
+ fadeMusic()
  if(!sound||!window.AudioContext)return
  unlockAudio()
  const start=context.currentTime
@@ -47,6 +84,7 @@ function enqueue(keys,correct){
 }
 
 export function stopVoice(){
+ sting=null
  generation++
  queue=Promise.resolve()
  availableAt=0
@@ -123,9 +161,22 @@ export function controls(code,clips=[code,'city-'+code]){
  <button type="button">▶ Probar</button><div id="audio-error" role="alert"></div>`
  const [master,talk,select,test]=bar.children
  select.value=selected
+ const toggle=document.createElement('button')
+ toggle.type='button'
+ toggle.className='music-toggle'
+ bar.append(toggle)
+ toggle.onclick=()=>{
+  music=!music
+  localStorage.setItem('music',music?'on':'off')
+  if(!music)fadeMusic()
+  refresh()
+ }
  const replay=document.querySelector('#replay')
  if(replay)replay.onclick=()=>announce(clips)
  function refresh(){
+  toggle.textContent=music?'♫ Música activa':'♫ Música apagada'
+  toggle.setAttribute('aria-pressed',music&&sound)
+  toggle.disabled=!sound
   master.textContent=sound?'🔊 Sonido':'🔇 Silencio'
   talk.textContent=voice?'Voz activa':'Voz apagada'
   master.setAttribute('aria-pressed',sound)
