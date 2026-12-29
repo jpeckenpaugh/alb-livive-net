@@ -1,0 +1,32 @@
+{
+  "wheel": {
+    "color": "Couleur",
+    "horizontalStripes": "☰",
+    "stars": "Étoile",
+    "region": "Région",
+    "verticalStripes": "▥",
+    "capital": "Capitale",
+    "language": "Langue",
+    "letters": "Lettres"
+  },
+  "clues": {
+    "clue.feature.red": "Est-ce que le drapeau a du rouge ?",
+    "clue.feature.blue": "Est-ce que le drapeau a du bleu ?",
+    "clue.feature.green": "Est-ce que le drapeau a du vert ?",
+    "clue.feature.yellow": "Est-ce que le drapeau a du jaune ?",
+    "clue.feature.stars": "Est-ce que le drapeau a des étoiles ?",
+    "clue.feature.horizontalStripes": "Est-ce que le drapeau a des bandes horizontales ?",
+    "clue.feature.white": "Est-ce que le drapeau a du blanc ?",
+    "clue.feature.verticalStripes": "Est-ce que le drapeau a des bandes verticales ?",
+    "clue.feature.black": "Est-ce que le drapeau a du noir ?",
+    "clue.region": "Dans quelle région du monde se trouve ce pays ?",
+    "clue.capitalInitial": "Par quelle lettre commence sa capitale ou son siège du gouvernement ?",
+    "clue.language": "Quelle langue parle-t-on dans ce pays ?",
+    "clue.nameLetters": "Combien de lettres y a-t-il dans le nom du pays ?",
+    "clue.languageAny": "Nomme une des langues parlées dans ce pays."
+  },
+  "answers": {
+    "yes": "Oui",
+    "no": "Non"
+  }
+}
