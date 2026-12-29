@@ -248,11 +248,16 @@ function validateNarrationCommon(narration, localeId, reference, errors) {
       }
     }
   }
-  if (isObject(narration.clips)) {
+  if (!isObject(narration.clips)) {
+    errors.push('narration.clips: expected object')
+  } else {
     for (const [key, text] of Object.entries(narration.clips)) {
       checkString(text, `narration.clips.${key}`, errors,
         reference?.narration?.clips?.[key] ?? null)
     }
+  }
+  if (!isObject(narration.templates)) {
+    errors.push('narration.templates: expected object')
   }
   if (isObject(narration.templates)) {
     checkExactKeys(narration.templates, NARRATION_TEMPLATE_KEYS, 'narration.templates', errors)
@@ -262,6 +267,9 @@ function validateNarrationCommon(narration, localeId, reference, errors) {
           reference?.narration?.templates?.[key] ?? null)
       }
     }
+  }
+  if (!isObject(narration.factTemplates)) {
+    errors.push('narration.factTemplates: expected object')
   }
   if (isObject(narration.factTemplates)) {
     checkExactKeys(narration.factTemplates, FACT_TEMPLATE_KEYS, 'narration.factTemplates', errors)

@@ -394,3 +394,199 @@ test('locale selection keeps saved choices, returning Spanish and first-time bro
   assert.equal(PROFILES_STORAGE_KEY, 'banderas.profiles.v1')
   assert.ok(!LEGACY_PREFERENCE_KEYS.includes(LOCALE_STORAGE_KEY))
 })
+
+test('all four language packs are present with matching titles and metadata', () => {
+  assert.deepEqual(
+    [...registry.localeIds].sort(),
+    ['en-US', 'es', 'fr-FR', 'pt-BR']
+  )
+  const titles = new Set(), labels = new Set(), htmlLangs = new Set()
+  for (const localeId of registry.localeIds) {
+    const rt = runtimes[localeId]
+    assert.equal(rt.t('title'), `${rt.t('titleLead')} ${rt.t('titleAccent')}`, localeId)
+    assert.ok(rt.label.trim(), `${localeId} label`)
+    assert.ok(rt.htmlLang.trim(), `${localeId} htmlLang`)
+    titles.add(rt.title())
+    labels.add(rt.label)
+    htmlLangs.add(rt.htmlLang)
+    assert.equal(rt.countryList.length, 195, `${localeId} countries`)
+  }
+  assert.equal(titles.size, 4)
+  assert.equal(labels.size, 4)
+  assert.equal(htmlLangs.size, 4)
+})
+
+test('localized names, letter clues and figures match hand-reviewed expectations', () => {
+  const expectations = {
+    es: {
+      de: 'Alemania', deLetters: 8, mm: 'Myanmar', mmAlias: 'Birmania',
+      egInitial: 'E', onePerson: '1 habitante',
+      cuPeople: /11 millones de habitantes/, cuArea: /110\.000 km²/
+    },
+    'en-US': {
+      de: 'Germany', deLetters: 7, mm: 'Myanmar', mmAlias: 'Burma',
+      egInitial: 'C', onePerson: '1 inhabitant',
+      cuPeople: /11 million inhabitants/, cuArea: /110,000 km²/
+    },
+    'fr-FR': {
+      de: 'Allemagne', deLetters: 9, mm: 'Myanmar', mmAlias: 'Birmanie',
+      egInitial: 'L', onePerson: '1 personne',
+      cuPeople: /11 millions de personnes/,
+      cuArea: /110[\s\u00a0\u202f]000 km²/
+    },
+    'pt-BR': {
+      de: 'Alemanha', deLetters: 8, mm: 'Mianmar', mmAlias: 'Birmânia',
+      egInitial: 'C', onePerson: '1 habitante',
+      cuPeople: /11 milhões de habitantes/, cuArea: /110\.000 km²/
+    }
+  }
+  for (const [localeId, expected] of Object.entries(expectations)) {
+    const rt = runtimes[localeId]
+    assert.ok(rt, `missing locale ${localeId}`)
+
+    const germany = rt.country('de')
+    assert.equal(germany.name, expected.de, `${localeId} de name`)
+    assert.equal(countLetters(germany.name), expected.deLetters, `${localeId} de letters`)
+    const lettersClue = rt.resolveClue('clue.nameLetters', 'de')
+    assert.equal(lettersClue.answer, String(expected.deLetters), `${localeId} de clue answer`)
+    assert.equal(lettersClue.answerKey, 'answer.letters.' + expected.deLetters)
+    assert.ok(rt.resolveNarration(lettersClue.answerKey)
+      .includes(String(expected.deLetters)), `${localeId} de count narration`)
+
+    const myanmar = rt.country('mm')
+    assert.equal(myanmar.name, expected.mm, `${localeId} mm name`)
+    assert.ok(!myanmar.name.includes('('), `${localeId} mm no parenthetical alias`)
+    assert.equal(countLetters(myanmar.name), 7, `${localeId} mm letters`)
+    assert.ok(myanmar.aliases.includes(expected.mmAlias), `${localeId} mm alias`)
+    assert.equal(rt.resolveClue('clue.nameLetters', 'mm').answer, '7')
+
+    const egypt = rt.country('eg')
+    const capitalClue = rt.resolveClue('clue.capitalInitial', 'eg')
+    assert.equal(capitalClue.answer, expected.egInitial, `${localeId} eg initial`)
+    assert.equal(capitalClue.answerKey, 'answer.letter.' + expected.egInitial)
+    assert.equal(firstLetter(egypt.capital, rt.htmlLang), expected.egInitial)
+    assert.ok(rt.resolveNarration(capitalClue.answerKey)
+      .includes(expected.egInitial), `${localeId} letter narration`)
+
+    assert.equal(rt.quantity(1, 'people'), expected.onePerson, `${localeId} singular people`)
+    assert.match(rt.approximate(source.facts.cu.population, 'people'),
+      expected.cuPeople, `${localeId} Cuba population`)
+    assert.match(rt.approximate(source.facts.cu.area, 'area'),
+      expected.cuArea, `${localeId} Cuba area`)
+
+    assert.ok(rt.resolveNarration('answer.country.de').includes(germany.name))
+    assert.ok(rt.resolveNarration('answer.capital.eg').includes(egypt.capital))
+  }
+})
+
+test('localized quiz claims and explanations name the displayed target or alternative', () => {
+  for (const localeId of registry.localeIds) {
+    const rt = runtimes[localeId]
+    const germany = rt.country('de')
+    const egypt = rt.country('eg')
+    const tunisia = rt.country('tn')
+
+    const trueCapital = rt.makeQuizQuestion({type: 'capital', targetCode: 'eg', truth: true})
+    assert.equal(trueCapital.isTrue, true, localeId)
+    assert.ok(trueCapital.claim.includes(egypt.capital), `${localeId} true capital claim`)
+    assert.ok(trueCapital.explanation.includes(egypt.capital))
+
+    const falseCapital = rt.makeQuizQuestion({
+      type: 'capital', targetCode: 'eg', optionCode: 'de', truth: false
+    })
+    assert.equal(falseCapital.isTrue, false, localeId)
+    assert.ok(falseCapital.claim.includes(germany.capital), `${localeId} false capital claim`)
+    assert.ok(falseCapital.explanation.includes(egypt.capital))
+
+    const falseFlag = rt.makeQuizQuestion({
+      type: 'flag', targetCode: 'eg', optionCode: 'de', truth: false
+    })
+    assert.equal(falseFlag.isTrue, false, localeId)
+    assert.equal(falseFlag.header, rt.t('quiz.flagQuestion'))
+    assert.ok(falseFlag.claim.includes(germany.name), `${localeId} false flag claim`)
+    assert.ok(falseFlag.explanation.includes(egypt.name))
+
+    const falseRegion = rt.makeQuizQuestion({
+      type: 'region', targetCode: 'tn', optionCode: 'de', truth: false
+    })
+    assert.notEqual(germany.regionId, tunisia.regionId)
+    assert.equal(falseRegion.isTrue, false, localeId)
+    assert.ok(falseRegion.claim.includes(rt.regionLabel(germany.regionId)),
+      `${localeId} false region claim`)
+    assert.ok(falseRegion.explanation.includes(rt.regionLabel(tunisia.regionId)))
+
+    const germanyTld = rt.rootFact('de').tld
+    const egyptTld = rt.rootFact('eg').tld
+    assert.notEqual(germanyTld, egyptTld)
+    const falseDomain = rt.makeQuizQuestion({
+      type: 'domain', targetCode: 'de', optionCode: 'eg', truth: false
+    })
+    assert.equal(falseDomain.isTrue, false, localeId)
+    assert.ok(falseDomain.claim.includes(egyptTld), `${localeId} false domain claim`)
+    assert.ok(falseDomain.explanation.includes(germanyTld))
+
+    const egyptSite = rt.localeFact('eg').site
+    const egyptYear = Number(rt.rootFact('eg').site[1])
+    const falseHeritage = rt.makeQuizQuestion({
+      type: 'heritage', targetCode: 'eg', truth: false
+    })
+    assert.equal(falseHeritage.isTrue, false, localeId)
+    assert.ok(falseHeritage.claim.includes(egyptSite), `${localeId} heritage site`)
+    assert.ok(falseHeritage.claim.includes(String(egyptYear - 10)))
+    assert.ok(falseHeritage.explanation.includes(egyptSite))
+    assert.ok(falseHeritage.explanation.includes(String(egyptYear)))
+  }
+})
+
+test('incomplete or mismatched locale packs are blocked instead of mixing languages', () => {
+  const broken = JSON.parse(JSON.stringify(rawPacks))
+  delete broken['en-US'].interface.ui.play
+  broken['fr-FR'].interface.figures.plain = '{value}'
+  broken['pt-BR'].narration.templates.countOther = 'letras'
+  const checked = createRegistry(broken, source)
+  assert.ok(checked.errors.some(error =>
+    error.includes('en-US') && error.includes('interface.ui.play')), 'missing UI key error')
+  assert.ok(checked.errors.some(error =>
+    error.includes('fr-FR') && error.includes('interface.figures.plain') &&
+    error.includes('placeholders')), 'placeholder mismatch error')
+  assert.ok(checked.errors.some(error =>
+    error.includes('pt-BR') && error.includes('narration.templates.countOther')), 'narration placeholder error')
+  assert.deepEqual(checked.localeIds, ['es'])
+  assert.ok(checked.packs.es)
+})
+
+test('search handles typographic punctuation without changing display spelling', () => {
+  const fr = runtimes['fr-FR']
+  assert.equal(fr.country('ci').name, 'Côte d’Ivoire')
+  assert.equal(fr.searchCountries("cote d'ivoire", '')[0].code, 'ci')
+  assert.equal(fr.searchCountries('COTE D’IVOIRE', '')[0].code, 'ci')
+  const pt = runtimes['pt-BR']
+  assert.equal(pt.searchCountries("cote d'ivoire", '')[0].code, 'ci')
+  assert.equal(pt.country('ci').name, 'Costa do Marfim')
+})
+
+test('legacy Spanish clips stay on disk and new stable keys are not borrowed', () => {
+  const samples = [
+    'es0-clue-espanol.mp3', 'es1-city-eg.mp3', 'mx0-fact-area-cu.mp3',
+    'es0-geo-border.mp3', 'mx0-at.mp3', 'es0-clue-7.mp3',
+    'es0-clue-con-que-letra-empieza-su-capital-o-sede-de-gobierno.mp3'
+  ]
+  for (const file of samples) {
+    assert.ok(fs.existsSync(path.join(here, 'public/audio', file)), file)
+  }
+  assert.deepEqual(runtimes.es.clipFileKeys('clue.languageAny'), ['clue.languageAny'])
+  assert.notEqual(runtimes.es.clipFileKeys('clue.languageAny')[0],
+    runtimes.es.clipFileKeys('clue.language')[0])
+  for (const localeId of registry.localeIds.filter(id => id !== 'es')) {
+    const rt = runtimes[localeId]
+    for (const voiceId of rt.voices.map(voice => voice.id)) {
+      assert.ok(!['mx0', 'es1', 'es0'].includes(voiceId), `${localeId} reuses ${voiceId}`)
+    }
+    for (const key of [
+      'clue.languageAny', 'clue.capitalInitial', 'answer.country.de',
+      'answer.capital.eg', 'fact.area.cu', 'host.winner.one'
+    ]) {
+      assert.deepEqual(rt.clipFileKeys(key), [key], `${localeId} ${key}`)
+    }
+  }
+})

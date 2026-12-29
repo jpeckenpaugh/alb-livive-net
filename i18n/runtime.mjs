@@ -26,6 +26,9 @@ export function normalizeSearchText(text, locale = 'es') {
   return String(text)
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[‐‑‒–—−]/g, '-')
+    .replace(/\s+/g, ' ')
     .toLocaleLowerCase(locale)
     .trim()
 }

@@ -59,7 +59,9 @@ const pairings={
  4:[[0,1],[2,3],[1,2],[3,0],[0,2],[1,3]]
 }
 const main=document.querySelector('main'), dialog=document.querySelector('dialog')
-const flag=c=>`<img alt="" src="${import.meta.env.MODE==='pages'?'/assets/banderas/'+c+'.svg':new URL(`./assets/banderas/${c}.svg`,import.meta.url).href}">`
+const flagAssets=import.meta.glob('./assets/banderas/*.svg',{eager:true,query:'?url',import:'default'})
+const flagSrc=c=>import.meta.env.MODE==='pages'?'/assets/banderas/'+c+'.svg':flagAssets['./assets/banderas/'+c+'.svg']
+const flag=c=>`<img alt="" src="${flagSrc(c)}">`
 const globe=geoPath(geoOrthographic().scale(69).translate([75,75]).rotate([33,-15]))
 const art=`<div class="art"><svg viewBox="0 0 500 166" aria-hidden="true">
 <path d="M18 104 Q60 19 132 78 C193 137 87 145 136 94 S280 134 371 83 Q451 41 481 91" stroke="#68baba" stroke-width="3" stroke-dasharray="6 8" fill="none"/>

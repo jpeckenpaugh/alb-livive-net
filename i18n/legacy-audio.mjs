@@ -26,9 +26,12 @@ export function legacyClipKeys(stableKey, ctx) {
     if (parts[1] === 'capital') return ['city-' + parts[2]]
   }
   if (parts[0] === 'clue') {
-    if (stableKey === 'clue.languageAny') return legacyClipKeys('clue.language', ctx)
+    // The “name one language” wording has no legacy recording. Keep its stable
+    // key so Spanish reports unavailable instead of playing the old
+    // “which language is spoken” recording with different displayed text.
+    if (stableKey === 'clue.languageAny') return [stableKey]
     const text = ctx.questionText(stableKey)
-    return text ? [`clue-${legacyClipKey(text)}`] : []
+    return text ? [`clue-${legacyClipKey(text)}`] : [stableKey]
   }
   if (parts[0] === 'fact') {
     const topic = parts[1]
@@ -50,5 +53,8 @@ export function legacyClipKeys(stableKey, ctx) {
   }
   if (stableKey === 'feedback.correct') return ['ok']
   if (stableKey === 'feedback.wrong') return ['bad']
-  return []
+  // Stable keys added after the legacy recordings exist only as stable files
+  // (currently none). Returning the key keeps a missing clip explicit rather
+  // than silently dropping it from a multi-clip cue.
+  return [stableKey]
 }
