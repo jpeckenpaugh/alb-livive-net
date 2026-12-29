@@ -1,0 +1,20 @@
+Adivina la Bandera
+
+Banderas de Flagpedia / FlagCDN
+https://flagpedia.net/download/vector
+
+Mapa de Natural Earth mediante world-atlas
+https://github.com/topojson/world-atlas
+
+La base de datos de países se ha adaptado de World Countries de mledoze y colaboradores, con traducciones, coordenadas, nombres en español y pistas sobre las banderas.
+https://github.com/mledoze/countries
+Disponible bajo ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Datos adaptados en countries.json del proyecto
+
+Voces sintetizadas localmente con modelos Piper, con fonemas de eSpeak NG.
+México — ALD Mexican Spanish, rmcpantoja, Unlicense
+https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/ald/medium
+España — SHARVARD, Universidad de Edimburgo, CC BY 3.0
+https://datashare.ed.ac.uk/handle/10283/574
+https://creativecommons.org/licenses/by/3.0/
+https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium
