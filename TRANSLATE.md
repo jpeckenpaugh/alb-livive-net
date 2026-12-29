@@ -1,6 +1,49 @@
 # Translation plan
 
-**Status — planning only.** The playable game is in Spanish. The first milestone is a complete English game. French and Brazilian Portuguese follow once the same code passes Spanish and English checks.
+**Status — launcher ready, translations pending.** The playable game is in Spanish. The first milestone is a complete English game. French and Brazilian Portuguese follow once the same code passes Spanish and English checks.
+
+## Start a local translation run
+
+Run from a clean checkout with Git, Make, Python 3.10+, Node, npm and OpenCode 2 installed. Run `npm ci` if the project dependencies are missing.
+
+```sh
+make translate-plan
+make translate-check
+make translate
+```
+
+The first target prints the order. The second checks dependencies, the model catalog and the effective OpenCode agent configuration without requesting a completion. Only **make translate** launches model sessions. It uses the configured OpenCode account and sends prompts and relevant project content to the selected provider. Local-only refers to Git, not offline inference. Model access, quotas and costs depend on your account.
+
+The default is `opencode/deepseek-v4.1-flash-free` (DeepSeek V4.1 Flash). To use OpenCode Go, set the model explicitly on both commands.
+
+```sh
+make translate-check TRANSLATE_MODEL=opencode-go/deepseek-v4.1-flash
+make translate TRANSLATE_MODEL=opencode-go/deepseek-v4.1-flash
+```
+
+The Go `deepseek-v4.1-flash-fast` route is also accepted with the same provider prefix. There is no automatic provider or model fallback. Listing a model does not confirm available credits. See [OpenCode v2 permissions](https://opencode.ai/docs/permissions/) for the rules used by the launcher.
+
+### What the launcher does
+
+1. [The coordinator](tools/translate.py) creates a private `~/banderas-*` directory, with logs and a separate Git clone for each job. Allow about 2 GB of free space. It removes Git remotes from the clones, restricts Git transport to local files and runs one named OpenCode agent per role in a separate standalone session. The agents have file tools with scoped edits. Shell commands, nested delegation and external directory access are denied.
+2. The **Spanish** agent builds the shared runtime, Spanish reference pack, schema and tests. **English** follows that schema. **French** and **Brazilian Portuguese** work in parallel from the same English baseline. Each language gets a local commit made by the coordinator.
+3. The **review** agent integrates shared code, adds tests and prepares `locales/REVIEW.md`. The coordinator checks file scope, pack keys and country coverage, then runs the scoring and localization tests and both Vite builds in the combined clone. These checks execute generated code locally. The clones separate work and Git history, not OS processes.
+4. On success, the coordinator imports the result as a new local `translation/review-YYYYMMDD-HHMMSS` branch. It never changes the starting checkout, merges into main, pushes, opens a pull request or deploys. The run covers text, gameplay, narration scripts and audio integration. Recording new voices waits for approval of the scripts.
+
+If a step fails, use the printed run directory and role logs to inspect the partial work. Completed commits and unfinished files remain in their clones. A new invocation starts a fresh run. Keep the old directory until any useful changes have been recovered.
+
+### Review before publication
+
+Use the exact branch and preview directory printed at completion. For example, replace the placeholder below with the actual branch name.
+
+```sh
+branch=translation/review-YYYYMMDD-HHMMSS
+git log --oneline HEAD.."$branch"
+git diff --stat HEAD..."$branch" -- . ':!site'
+git show "$branch":locales/REVIEW.md
+```
+
+Run `npm run dev` in the printed `combined` directory to preview without switching the original checkout. Bring the branch name and review report back for the quality review. The release checklist below is a later manual gate.
 
 ## Proposed language choices
 

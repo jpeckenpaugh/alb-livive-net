@@ -1,6 +1,6 @@
 # Adivina la Bandera
 
-[Play at alb.livive.net](https://alb.livive.net/) · [Translation plan](TRANSLATE.md) · [Data and audio credits](public/creditos.txt)
+[Play at alb.livive.net](https://alb.livive.net/) · [Translation plan and local launcher](TRANSLATE.md) · [Data and audio credits](public/creditos.txt)
 
 A Spanish-language geography game for one to four players sharing a phone, tablet or computer. Use the wheel to deduce a secret flag from 195 countries, then find the country on a map.
 
