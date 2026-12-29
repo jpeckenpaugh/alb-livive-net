@@ -1,0 +1,32 @@
+{
+  "wheel": {
+    "color": "Color",
+    "horizontalStripes": "☰",
+    "stars": "Star",
+    "region": "Region",
+    "verticalStripes": "▥",
+    "capital": "Capital",
+    "language": "Language",
+    "letters": "Letters"
+  },
+  "clues": {
+    "clue.feature.red": "Does it have the color red?",
+    "clue.feature.blue": "Does it have the color blue?",
+    "clue.feature.green": "Does it have the color green?",
+    "clue.feature.yellow": "Does it have the color yellow?",
+    "clue.feature.stars": "Does it have stars?",
+    "clue.feature.horizontalStripes": "Does it have horizontal stripes?",
+    "clue.feature.white": "Does it have the color white?",
+    "clue.feature.verticalStripes": "Does it have vertical stripes?",
+    "clue.feature.black": "Does it have the color black?",
+    "clue.region": "What region of the world is it in?",
+    "clue.capitalInitial": "What letter does its capital or seat of government start with?",
+    "clue.language": "What language is spoken in the country?",
+    "clue.nameLetters": "How many letters are in the country's name?",
+    "clue.languageAny": "Name one of the languages spoken in the country."
+  },
+  "answers": {
+    "yes": "Yes",
+    "no": "No"
+  }
+}
